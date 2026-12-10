@@ -64,6 +64,7 @@ jobs:
         run: |
           npm run catalog
           npm run build:aas-v1-catalog
+          npm run sync:web-assets
 
       - name: Audit npm dependencies
         run: npm audit --audit-level=high
@@ -96,7 +97,7 @@ jobs:
           # If no changes, exit successfully
           git diff --quiet && exit 0
 
-          git add -u -- README.md skills_index.json data/skills_index.json data/catalog.json data/bundles.json data/aliases.json data/aas-v1 CATALOG.md
+          git add -u -- README.md skills_index.json data/skills_index.json data/catalog.json data/bundles.json data/aliases.json data/aas-v1 apps/web-app/public/sitemap.xml CATALOG.md
 
           # If nothing to commit, exit successfully
           git diff --cached --quiet && exit 0
@@ -111,8 +112,8 @@ jobs:
             echo
             echo "To fix locally, run the FULL Validation Chain, then commit and push:"
             echo "  npm run chain"
-            echo "  npm run catalog"
-            echo "  git add README.md skills_index.json data/skills_index.json data/catalog.json data/bundles.json data/aliases.json data/aas-v1 CATALOG.md"
+            echo "  npm run sync:web-assets"
+            echo "  git add README.md skills_index.json data/skills_index.json data/catalog.json data/bundles.json data/aliases.json data/aas-v1 apps/web-app/public/sitemap.xml CATALOG.md"
             echo "  git commit -m \"chore: sync generated registry files\""
             echo "  git push"
             exit 1
