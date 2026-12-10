@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-12-09T09:24:56.000Z",
-  "total": 3412,
+  "total": 3415,
   "skills": [
     {
       "id": "00-andruia-consultant",
@@ -5913,6 +5913,40 @@
         "browser"
       ],
       "path": "skills/antigravity-workflows/SKILL.md"
+    },
+    {
+      "id": "antislop-prose-supreme",
+      "canonical_id": "antislop-prose-supreme",
+      "name": "antislop-prose-supreme",
+      "description": "Polish Italian or English non-fiction prose without losing meaning: audit AI-slop patterns, build a falsifiable voice profile, run layered edits, and verify changes with a bundled bilingual audit script.",
+      "category": "writing",
+      "risk": "none",
+      "source": "self",
+      "source_type": "self",
+      "license": "MIT",
+      "license_source": "https://opensource.org/licenses/MIT",
+      "tags": [
+        "writing",
+        "editing",
+        "anti-slop",
+        "prose",
+        "voice-calibration"
+      ],
+      "triggers": [
+        "writing",
+        "editing",
+        "anti-slop",
+        "prose",
+        "voice-calibration",
+        "antislop",
+        "supreme",
+        "polish",
+        "italian",
+        "english",
+        "non",
+        "fiction"
+      ],
+      "path": "skills/antislop-prose-supreme/SKILL.md"
     },
     {
       "id": "anywrite",
@@ -23744,6 +23778,40 @@
         "sentiment"
       ],
       "path": "skills/competitor-tracking/SKILL.md"
+    },
+    {
+      "id": "compilative-thesis-supreme",
+      "canonical_id": "compilative-thesis-supreme",
+      "name": "compilative-thesis-supreme",
+      "description": "Plan, research, synthesize, draft, or review a compilative thesis, literature review, qualitative study, or theoretical thesis: source matrices, thematic synthesis, evidence-backed chapters, voice calibration, and defense preparation.",
+      "category": "research",
+      "risk": "critical",
+      "source": "self",
+      "source_type": "self",
+      "license": "MIT",
+      "license_source": "https://opensource.org/licenses/MIT",
+      "tags": [
+        "thesis",
+        "research",
+        "literature-review",
+        "qualitative-analysis",
+        "academic-writing"
+      ],
+      "triggers": [
+        "thesis",
+        "research",
+        "literature-review",
+        "qualitative-analysis",
+        "academic-writing",
+        "compilative",
+        "supreme",
+        "plan",
+        "synthesize",
+        "draft",
+        "review",
+        "literature"
+      ],
+      "path": "skills/compilative-thesis-supreme/SKILL.md"
     },
     {
       "id": "compile-knowledge",
@@ -58762,6 +58830,37 @@
         "read"
       ],
       "path": "skills/mac-api-connection-diagnostics/SKILL.md"
+    },
+    {
+      "id": "mac-maintenance",
+      "canonical_id": "mac-maintenance",
+      "name": "mac-maintenance",
+      "description": "Find files and verified duplicates on macOS, diagnose disk growth, audit stale Git worktrees and temporary files, inspect startup and app leftovers, and restore approved Trash moves.",
+      "category": "devops",
+      "risk": "critical",
+      "source": "self",
+      "source_type": "self",
+      "tags": [
+        "macos",
+        "storage",
+        "diagnostics",
+        "maintenance"
+      ],
+      "triggers": [
+        "macos",
+        "storage",
+        "diagnostics",
+        "maintenance",
+        "mac",
+        "find",
+        "files",
+        "verified",
+        "duplicates",
+        "diagnose",
+        "disk",
+        "growth"
+      ],
+      "path": "skills/mac-maintenance/SKILL.md"
     },
     {
       "id": "mac-mini-llm-lab",

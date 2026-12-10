@@ -2,7 +2,7 @@
 
 Generated at: 2026-12-09T09:24:56.000Z
 
-Total skills: 3412
+Total skills: 3415
 
 ## agent-behavior (5)
 
@@ -2017,7 +2017,7 @@ Total skills: 3412
 | `systematic-debugging` | Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes | critical | community | systematic, debugging | systematic, debugging, encountering, any, bug, test, failure, unexpected, behavior, before, proposing, fixes |
 | `test-fixing` | Systematically identify and fix all failing tests using smart grouping strategies. Use when explicitly asks to fix tests ("fix these tests", "make tests pass... | critical | community | fixing | fixing, test, systematically, identify, fix, all, failing, tests, smart, grouping, explicitly, asks |
 
-## devops (174)
+## devops (175)
 
 | Skill | Description | Risk | Source | Tags | Triggers |
 | --- | --- | --- | --- | --- | --- |
@@ -2127,6 +2127,7 @@ Total skills: 3412
 | `load-balancing` | Configure load balancers and traffic distribution. Implement health checks and SSL termination. Use when distributing traffic across servers. | critical | BagelHole/DevOps-Security-Agent-Skills | load, balancing | load, balancing, configure, balancers, traffic, distribution, health, checks, ssl, termination, distributing, servers |
 | `logbrew-debug-production` | Debug a production error with LogBrew evidence: find the issue, read its stack and first release, pull its trace and logs, fix it, then check new events stop. | critical | self | debugging, production, error-tracking, observability, mcp, logbrew | debugging, production, error-tracking, observability, mcp, logbrew, debug, error, evidence, find, issue, read |
 | `loki-logging` | Configure Grafana Loki for log aggregation and analysis. | critical | BagelHole/DevOps-Security-Agent-Skills | loki, logging | loki, logging, configure, grafana, log, aggregation, analysis |
+| `mac-maintenance` | Find files and verified duplicates on macOS, diagnose disk growth, audit stale Git worktrees and temporary files, inspect startup and app leftovers, and rest... | critical | self | macos, storage, diagnostics, maintenance | macos, storage, diagnostics, maintenance, mac, find, files, verified, duplicates, diagnose, disk, growth |
 | `mac-mini-llm-lab` | Configure a Mac mini as a reliable local LLM server with remote access, observability, and power-safe operation. Use when building an always-on private AI in... | critical | BagelHole/DevOps-Security-Agent-Skills | mac, mini, llm, lab | mac, mini, llm, lab, configure, reliable, local, server, remote, access, observability, power |
 | `manifest` | Install and configure the Manifest observability plugin for your agents. Use when setting up telemetry, configuring API keys, or troubleshooting the plugin. | critical | community | manifest | manifest, install, configure, observability, plugin, agents, setting, up, telemetry, configuring, api, keys |
 | `mdm-device-management` | Manage and secure company devices with MDM solutions | critical | BagelHole/DevOps-Security-Agent-Skills | mdm, device | mdm, device, secure, company, devices, solutions |
@@ -3267,12 +3268,13 @@ Total skills: 3412
 | `tune-monitor` | Analyze a Monte Carlo monitor and recommend config changes to reduce alert noise. Supports metric, custom SQL, validation, and table monitors. Fetches the re... | critical | monte-carlo-data/mc-agent-toolkit | tune, monitor | tune, monitor, analyze, monte, carlo, recommend, config, changes, reduce, alert, noise, supports |
 | `windows-shell-reliability` | Reliable command execution on Windows: paths, encoding, and common binary pitfalls. | safe | community | windows, shell, reliability | windows, shell, reliability, reliable, command, execution, paths, encoding, common, binary, pitfalls |
 
-## research (30)
+## research (31)
 
 | Skill | Description | Risk | Source | Tags | Triggers |
 | --- | --- | --- | --- | --- | --- |
 | `arcmira-find-quotes` | Search indexed YouTube and podcast transcripts for quotes, speakers and clip boundaries with timestamped source links using Arcmira. | safe | arcmira/mcp | youtube, transcripts, quotes, research, timestamps | youtube, transcripts, quotes, research, timestamps, arcmira, find, search, indexed, podcast, speakers, clip |
 | `ask-human-expert` | Ask real executives and domain experts a question through Instant Expert for a written answer or short call: practitioner knowledge, customer discovery. Free... | critical | Instant-Expert/skills | experts, expert-network, human-in-the-loop, customer-discovery, user-research, interviews, mcp, paid-api | experts, expert-network, human-in-the-loop, customer-discovery, user-research, interviews, mcp, paid-api, ask, human, real, executives |
+| `compilative-thesis-supreme` | Plan, research, synthesize, draft, or review a compilative thesis, literature review, qualitative study, or theoretical thesis: source matrices, thematic syn... | critical | self | thesis, research, literature-review, qualitative-analysis, academic-writing | thesis, research, literature-review, qualitative-analysis, academic-writing, compilative, supreme, plan, synthesize, draft, review, literature |
 | `deep-research-framework` | Framework for deep research reports: define the question and tier sources first, cross-verify, then write conclusion-first reports with explicit uncertainty ... | safe | alapha888/agent-skills-en | research-reports, source-verification, analysis | research-reports, source-verification, analysis, deep, research, framework, reports, define, question, tier, sources, first |
 | `deepapi` | Use DeepAPI for supported scraping, research, and email workflows with explicit credentials and approval. | critical | davidondrej/skills | deepapi, scraping, email, api | deepapi, scraping, email, api, supported, research, explicit, credentials, approval |
 | `dsh-deepread` | Use for evidence-first reading of articles, books, PDFs, web pages, or document sets, with knowledge maps and Feynman checks. | safe | xiehuan123/dsh-deepread | deep-reading, evidence, knowledge-map, feynman, document-analysis | deep-reading, evidence, knowledge-map, feynman, document-analysis, dsh, deepread, first, reading, articles, books, pdfs |
@@ -4063,10 +4065,11 @@ Total skills: 3412
 | `testing-qa` | Comprehensive testing and QA workflow covering unit testing, integration testing, E2E testing, browser automation, and quality assurance. | safe | personal | qa | qa, testing, covering, unit, integration, e2e, browser, automation, quality, assurance |
 | `wordpress` | WordPress development workflow covering theme development, plugin creation, WooCommerce integration, performance optimization, and security hardening. Includ... | critical | personal | wordpress | wordpress, development, covering, theme, plugin, creation, woocommerce, integration, performance, optimization, security, hardening |
 
-## writing (8)
+## writing (9)
 
 | Skill | Description | Risk | Source | Tags | Triggers |
 | --- | --- | --- | --- | --- | --- |
+| `antislop-prose-supreme` | Polish Italian or English non-fiction prose without losing meaning: audit AI-slop patterns, build a falsifiable voice profile, run layered edits, and verify ... | none | self | writing, editing, anti-slop, prose, voice-calibration | writing, editing, anti-slop, prose, voice-calibration, antislop, supreme, polish, italian, english, non, fiction |
 | `bluebook-writing` | Write design-reading books and articles in plain language with a two-layer skeleton: a zero-terminology everyday story first, then the professional layer wit... | safe | TobeMagic/deepseek-harness-bluebook | writing, plain-language, design-reading, documentation, technical-communication | writing, plain-language, design-reading, documentation, technical-communication, bluebook, write, reading, books, articles, plain, language |
 | `bulletmind` | Convert input into clean, structured, hierarchical bullet points for summarization, note-taking, and structured thinking. | safe | community | writing, summarization, note-taking, formatting, structured-output | writing, summarization, note-taking, formatting, structured-output, bulletmind, convert, input, clean, structured, hierarchical, bullet |
 | `email-issue-fixer` | Fix small email mistakes without touching the writer's voice, and strip tracking parameters from links on request. Always returns the corrected draft plus a ... | safe | self | email, proofreading, grammar, links | email, proofreading, grammar, links, issue, fixer, fix, small, mistakes, without, touching, writer |
