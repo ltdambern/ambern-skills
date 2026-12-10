@@ -1,7 +1,7 @@
 ---
 name: rust-async-patterns
 description: "Master Rust async programming with Tokio, async traits, error handling, and concurrent patterns. Use when building async Rust applications, implementing concurrent systems, or debugging async code."
-risk: unknown
+risk: safe
 source: community
 date_added: "2026-02-27"
 ---
@@ -34,3 +34,9 @@ Production patterns for async Rust programming with Tokio runtime, including tas
 ## Resources
 
 - `resources/implementation-playbook.md` for detailed patterns and examples.
+- For building and testing Rust HTTP routers, extractors, and Tower middleware layers with Axum, see [Axum Development](https://github.com/sickn33/agentic-awesome-skills/blob/main/skills/axum-development/SKILL.md).
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

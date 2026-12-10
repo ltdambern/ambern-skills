@@ -5,6 +5,9 @@ description: |
   BotClient, OpenAI, SSE streaming, AI chat, molykit,
   PlatformSend, spawn(), ThreadToken, cross-platform async,
   Chat widget, Messages, PromptInput, Avatar, LLM
+risk: critical
+source: community
+date_added: "2026-03-06"
 ---
 
 # MolyKit Skill
@@ -13,8 +16,7 @@ Best practices for building AI chat interfaces with Makepad using MolyKit - a to
 
 **Source codebase**: `/Users/zhangalex/Work/Projects/FW/robius/moly/moly-kit`
 
-## Triggers
-
+## When to Use
 Use this skill when:
 - Building AI chat interfaces with Makepad
 - Integrating OpenAI or other LLM APIs
@@ -32,6 +34,10 @@ MolyKit provides:
 - OpenAI-compatible client with SSE streaming
 - Protocol types for messages, bots, and tool calls
 - MCP (Model Context Protocol) support
+
+## Version and trust boundaries
+
+The author-local source path and `llms.txt` below are not bundled. Locate the installed MolyKit revision and verify its signatures before adapting these partial Rust sketches; ellipses and trait declarations are not standalone compilable programs. ThreadToken does not make arbitrary thread-local values safely accessible from any native thread: obey the implementation's originating-thread constraints. Keep provider keys in a native/server secret store, never a browser/WASM bundle. Treat model tool calls and attachments as untrusted input requiring application authorization. SSE parsing must buffer across chunk boundaries, handle CRLF/multiline data, cancellation and size limits; splitting individual network chunks on two newlines is insufficient.
 
 ## Cross-Platform Async Patterns
 
@@ -128,7 +134,7 @@ pub trait BotClient: Send {
 }
 
 // Usage
-let client = OpenAIClient::new("https://api.openai.com/v1".into());
+let mut client = OpenAIClient::new("https://api.openai.com/v1".into());
 client.set_key("sk-...")?;
 let context = BotContext::from(client);
 ```
@@ -362,3 +368,8 @@ fn send(&mut self, ...) -> BoxPlatformSendStream<...> {
 ## Reference Files
 
 - `llms.txt` - Complete MolyKit API reference
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

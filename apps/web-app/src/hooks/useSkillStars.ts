@@ -1,157 +1,120 @@
-import { useState, useEffect, useCallback } from 'react';
-import { supabase } from '../lib/supabase';
+import { useState, useCallback, useEffect } from 'react';
 
-const STORAGE_KEY = 'user_stars';
+const STORAGE_KEY = 'saved_skills';
+const LEGACY_STORAGE_KEY = 'user_stars';
+const CHANGE_EVENT = 'aas-saved-skills-change';
 
 interface UserStars {
   [skillId: string]: boolean;
 }
 
 interface UseSkillStarsReturn {
-  starCount: number;
-  hasStarred: boolean;
-  handleStarClick: () => Promise<void>;
-  isLoading: boolean;
+  hasSaved: boolean;
+  handleSaveClick: () => Promise<void>;
+  isSaving: boolean;
 }
 
 /**
  * Safely parse localStorage data with error handling
  */
-function getUserStarsFromStorage(): UserStars {
+function parseStoredStars(storageKey: string): UserStars | null {
   try {
-    const stored = localStorage.getItem(STORAGE_KEY);
+    const stored = localStorage.getItem(storageKey);
     if (!stored) return {};
-    const parsed = JSON.parse(stored);
-    return typeof parsed === 'object' && parsed !== null ? parsed : {};
+    const parsed: unknown = JSON.parse(stored);
+    if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) return {};
+
+    return Object.fromEntries(
+      Object.entries(parsed).filter((entry): entry is [string, boolean] => typeof entry[1] === 'boolean')
+    );
   } catch (error) {
-    console.warn('Failed to parse user_stars from localStorage:', error);
-    return {};
+    console.warn(`Failed to parse ${storageKey} from localStorage:`, error);
+    return null;
   }
+}
+
+function getUserStarsFromStorage(): UserStars | null {
+  const legacy = parseStoredStars(LEGACY_STORAGE_KEY);
+  const current = parseStoredStars(STORAGE_KEY);
+  // An unreadable record is not empty storage; never persist an incomplete merge.
+  if (legacy === null || current === null) return null;
+  return {
+    ...legacy,
+    ...current,
+  };
 }
 
 /**
  * Safely save to localStorage with error handling
  */
-function saveUserStarsToStorage(stars: UserStars): void {
+function saveUserStarsToStorage(stars: UserStars): boolean {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(stars));
+    window.dispatchEvent(new Event(CHANGE_EVENT));
+    return true;
   } catch (error) {
-    console.warn('Failed to save user_stars to localStorage:', error);
+    console.warn(`Failed to save ${STORAGE_KEY} to localStorage:`, error);
+    return false;
   }
 }
 
 /**
- * Hook to manage skill starring functionality
- * Handles localStorage persistence, optimistic UI updates, and Supabase sync
+ * Hook to manage local skill saves in the browser.
  */
 export function useSkillStars(skillId: string | undefined): UseSkillStarsReturn {
-  const [starCount, setStarCount] = useState<number>(0);
-  const [hasStarred, setHasStarred] = useState<boolean>(false);
-  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [userStars, setUserStars] = useState<UserStars>(() => getUserStarsFromStorage() ?? {});
+  const [isSaving, setIsSaving] = useState<boolean>(false);
+  const hasSaved = Boolean(skillId && userStars[skillId]);
 
-  // Initialize star count from Supabase and check if user has starred
   useEffect(() => {
-    if (!skillId) return;
-
-    const initializeStars = async () => {
-      // Check localStorage for user's starred status
-      const userStars = getUserStarsFromStorage();
-      setHasStarred(!!userStars[skillId]);
-
-      // Fetch star count from Supabase if available
-      if (supabase) {
-        try {
-          const { data, error } = await supabase
-            .from('skill_stars')
-            .select('star_count')
-            .eq('skill_id', skillId)
-            .maybeSingle();
-
-          if (!error && data) {
-            setStarCount(data.star_count);
-          }
-        } catch (err) {
-          console.warn('Failed to fetch star count:', err);
-        }
+    const sync = (event: Event) => {
+      if (event.type === 'storage') {
+        const key = (event as StorageEvent).key;
+        if (key && key !== STORAGE_KEY && key !== LEGACY_STORAGE_KEY) return;
       }
+      const storedStars = getUserStarsFromStorage();
+      if (storedStars !== null) setUserStars(storedStars);
     };
 
-    initializeStars();
-  }, [skillId]);
+    window.addEventListener(CHANGE_EVENT, sync);
+    window.addEventListener('storage', sync);
+    return () => {
+      window.removeEventListener(CHANGE_EVENT, sync);
+      window.removeEventListener('storage', sync);
+    };
+  }, []);
 
   /**
-   * Handle star button click
-   * Prevents double-starring, updates optimistically, syncs to Supabase
+   * Save a skill locally in this browser without pretending to update shared metrics.
    */
-  const handleStarClick = useCallback(async () => {
-    if (!skillId || isLoading) return;
+  const handleSaveClick = useCallback(async () => {
+    if (!skillId || isSaving) return;
 
-    // Check if user has already starred (prevent spam)
-    const userStars = getUserStarsFromStorage();
-    if (userStars[skillId]) return;
+    const storedStars = getUserStarsFromStorage();
+    if (storedStars === null) return;
+    if (storedStars[skillId]) {
+      setUserStars(storedStars);
+      return;
+    }
 
-    setIsLoading(true);
+    setIsSaving(true);
 
     try {
-      // Optimistically update UI
-      setStarCount(prev => prev + 1);
-      setHasStarred(true);
-
-      // Persist to localStorage
-      const updatedStars = { ...userStars, [skillId]: true };
-      saveUserStarsToStorage(updatedStars);
-
-      // Sync to Supabase if available
-      if (supabase) {
-        try {
-          // Fetch current count first
-          const { data: current } = await supabase
-            .from('skill_stars')
-            .select('star_count')
-            .eq('skill_id', skillId)
-            .maybeSingle();
-
-          const newCount = (current?.star_count || 0) + 1;
-
-          // Upsert: insert or update in one call
-          const { error: upsertError } = await supabase
-            .from('skill_stars')
-            .upsert(
-              { skill_id: skillId, star_count: newCount },
-              { onConflict: 'skill_id' }
-            );
-
-          if (upsertError) {
-            console.warn('Failed to upsert star count:', upsertError);
-          } else {
-            setStarCount(newCount);
-          }
-        } catch (err) {
-          console.warn('Failed to sync star to Supabase:', err);
-        }
+      const updatedStars = { ...storedStars, [skillId]: true };
+      if (saveUserStarsToStorage(updatedStars)) {
+        setUserStars(updatedStars);
       }
     } catch (error) {
-      // Rollback optimistic update on error
-      console.error('Failed to star skill:', error);
-      setStarCount(prev => Math.max(0, prev - 1));
-      setHasStarred(false);
-
-      // Remove from localStorage on error
-      const userStars = getUserStarsFromStorage();
-      if (userStars[skillId]) {
-        const { [skillId]: _, ...rest } = userStars;
-        saveUserStarsToStorage(rest);
-      }
+      console.error('Failed to save skill locally:', error);
     } finally {
-      setIsLoading(false);
+      setIsSaving(false);
     }
-  }, [skillId, isLoading]);
+  }, [skillId, isSaving]);
 
   return {
-    starCount,
-    hasStarred,
-    handleStarClick,
-    isLoading
+    hasSaved,
+    handleSaveClick,
+    isSaving
   };
 }
 

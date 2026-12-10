@@ -1,7 +1,7 @@
 ---
 name: azure-servicebus-ts
-description: "Build messaging applications using Azure Service Bus SDK for JavaScript (@azure/service-bus). Use when implementing queues, topics/subscriptions, message sessions, dead-letter handling, or enterpri..."
-risk: unknown
+description: "Enterprise messaging with queues, topics, and subscriptions."
+risk: critical
 source: community
 date_added: "2026-02-27"
 ---
@@ -35,6 +35,10 @@ const fullyQualifiedNamespace = process.env.SERVICEBUS_NAMESPACE!;
 const client = new ServiceBusClient(fullyQualifiedNamespace, new DefaultAzureCredential());
 ```
 
+## Delivery boundaries
+
+Examples mutate queues and independent fragments reuse names. Sending, scheduling and settling messages require authorization for the exact namespace/entity. Make business processing idempotent before completion; peek-lock can redeliver after failure. Avoid logging private bodies, renew locks where needed and close the shared client on shutdown.
+
 ## Core Workflow
 
 ### Send Messages to Queue
@@ -50,8 +54,10 @@ await sender.sendMessages({
 
 // Batch messages
 const batch = await sender.createMessageBatch();
-batch.tryAddMessage({ body: "Message 1" });
-batch.tryAddMessage({ body: "Message 2" });
+if (!batch.tryAddMessage({ body: "Message 1" }) ||
+    !batch.tryAddMessage({ body: "Message 2" })) {
+  throw new Error("Message batch exceeds size limit; split and retry deliberately");
+}
 await sender.sendMessages(batch);
 
 await sender.close();
@@ -144,8 +150,9 @@ const dlqReceiver = client.createReceiver("my-queue", { subQueueType: "deadLette
 const dlqMessages = await dlqReceiver.receiveMessages(10);
 for (const msg of dlqMessages) {
   console.log(`DLQ Reason: ${msg.deadLetterReason}`);
-  // Reprocess or log
-  await dlqReceiver.completeMessage(msg);
+  // Inspect and durably record the authorized recovery outcome first.
+  // Complete only after successful recovery; logging alone must not delete DLQ evidence.
+  // await dlqReceiver.completeMessage(msg);
 }
 ```
 
@@ -236,3 +243,8 @@ For detailed patterns, see:
 
 ## When to Use
 This skill is applicable to execute the workflow or actions described in the overview.
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

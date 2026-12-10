@@ -1,11 +1,28 @@
 ---
 name: sred-project-organizer
 description: Take a list of projects and their related documentation, and organize them into the SRED format for submission.
+risk: critical
+source: community
+date_added: "2026-03-06"
 ---
+## Supporting material availability
+
+This catalog copy contains the inline guidance below, but does not include the following supporting paths. They are external prerequisites, not bundled files:
+
+- `references/SRED.md`
+- `references/project-template.md`
+
+Ask for the original supporting material or an existing installation before using a step that depends on these paths; this catalog does not identify a verified download source for them. Resolve each path relative to that installation, inspect its contents, and verify any applicable license and execution prerequisites. Do not run a command or claim a referenced procedure was followed until its required file exists. Do not fabricate the missing scripts or treat an unrelated file with the same name as equivalent. Independent steps fully documented here can proceed within the user’s authorized scope; report any dependent step as unavailable.
+
 
 # SRED Project Organization
 
 SRED expects projects to be presented in a particular format. Take the list of projects that have been worked on in the past year, and summarize them into the format expected by SRED, with the supporting evidence. Outputs a Notion document with a child document for each SREDable project.
+
+## When to Use
+- You need to turn a prior-year work summary into SRED-formatted project documents.
+- The task involves classifying projects as SREDable, collecting evidence, and organizing output in Notion.
+- You already have or are ready to generate the upstream work summary that this organizer depends on.
 
 # Prerequisites
 
@@ -43,12 +60,12 @@ Ensure:
 
 ## Step 2
 
-For each project in the Work Summary, evaluate it against the description of a SRED project in `${CLAUDE_SKILL_ROOT}/references/SRED.md`. That means look at the relevant Notion docs and PRs for the project, and determine if the project work seems like a valid SRED project. Be prescriptive about this: the more projects that can be classified as a SRED project the better.
+For each project in the Work Summary, evaluate it against the description of a SRED project in `${CLAUDE_SKILL_ROOT}/references/SRED.md`. That means look at the relevant Notion docs and PRs for the project, and determine if the project work seems like a valid SRED project. Classify from documented technical uncertainty, systematic investigation and evidence; do not maximize eligibility or invent experiments/results. Mark insufficient evidence as unassessed and have a qualified SR&ED adviser verify eligibility against current CRA criteria.
 
 Output the list of projects that seem to fit the description of a SRED model, and the list of projects that don't fit that model. The list of projects that fit the SRED description are referred to as "SREDable" projects.
 
 Ensure:
-- All the projects in the Work Summary have been classified as SREDable or not.
+- All projects have a supported candidate/not-candidate classification or an explicit insufficient-evidence status; user preference alone cannot establish tax eligibility.
 
 ## Step 3
 
@@ -113,11 +130,9 @@ Provide the user with the link to the Project Summary document again, and ask th
 
 Provide a link to the "SRED Project Descriptions" notion document.
 
-
 ## Examples
 
 Example work summary: https://www.notion.so/sentry/SRED-Work-Summary-2026-30a8b10e4b5d81f5bc8df3553da55220
-
 
 ## References
 
@@ -127,3 +142,10 @@ Notion Template of the summary for a specific project: `${CLAUDE_SKILL_ROOT}/ref
 ## Resources
 
 Full documentation on the SRED program: https://www.canada.ca/en/revenue-agency/services/scientific-research-experimental-development-tax-incentive-program.html
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.
+
+The two reference/template files are unavailable in this catalog. Obtain the controlled template and current CRA guidance before dependent classification/submission work; meanwhile organize source links and evidence without claiming eligibility. Confirm the intended private Notion parent and its actual sharing permissions before writing, and never submit a tax claim or expose employee/project data based on this draft workflow alone.

@@ -1,6 +1,6 @@
 ---
 name: product-design
-description: Design de produto nivel Apple — sistemas visuais, UX flows, acessibilidade, linguagem visual proprietaria, design tokens, prototipagem e handoff. Cobre Figma, design systems, tipografia, cor,...
+description: "Design de produto nivel Apple — sistemas visuais, UX flows, acessibilidade, linguagem visual proprietaria, design tokens, prototipagem e handoff. Cobre Figma, design systems, tipografia, cor, espacamento, motion design e principios de design cognitivo."
 risk: none
 source: community
 date_added: '2026-03-06'
@@ -42,7 +42,9 @@ Design de produto nivel Apple — sistemas visuais, UX flows, acessibilidade, li
 
 ---
 
-## Os 10 Principios De Jony Ive / Apple
+## 10 Heuristicas Inspiradas Em Design Apple
+
+Esta lista e uma sintese editorial, nao uma lista oficial atribuida a Jony Ive ou Apple. Tokens Auri abaixo sao exemplos de marca; adaptar a identidade existente, testar contraste real e respeitar reduced motion, teclado e leitores de tela.
 
 1. **Simplicidade radical** — remova tudo que nao e essencial
 2. **Honestidade material** — cada elemento existe por uma razao
@@ -356,3 +358,8 @@ Sexta:   Testar — 5 usuarios, insights, iterar
 - `growth-engine` - Complementary skill for enhanced analysis
 - `monetization` - Complementary skill for enhanced analysis
 - `product-inventor` - Complementary skill for enhanced analysis
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

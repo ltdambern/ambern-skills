@@ -1,9 +1,12 @@
 ---
 name: astropy
-description: Comprehensive Python library for astronomy and astrophysics. This skill should be used when working with astronomical data including celestial coordinates, physical units, FITS files, cosmological calculations, time systems, tables, world coordinate systems (WCS), and...
---- BSD-3-Clause license
+description: "Astropy is the core Python package for astronomy, providing essential functionality for astronomical research and data analysis."
+license: BSD-3-Clause license
 metadata:
     skill-author: K-Dense Inc.
+risk: critical
+source: "https://github.com/astropy/astropy"
+date_added: "2026-03-06"
 ---
 
 # Astropy
@@ -43,7 +46,7 @@ coord = SkyCoord(ra=10.5*u.degree, dec=41.2*u.degree, frame='icrs')
 coord_galactic = coord.galactic
 
 # Time
-t = Time('2023-01-15 12:30:00')
+t = Time('2023-01-15 12:30:00', scale='utc')
 jd = t.jd  # Julian Date
 
 # FITS files
@@ -191,8 +194,10 @@ Robust statistical functions including sigma clipping and outlier rejection.
 uv pip install astropy
 
 # With optional dependencies for full functionality
-uv pip install astropy[all]
+uv pip install 'astropy[all]'
 ```
+
+AltAz/precise-time transforms can use IERS Earth-orientation data and may auto-download updates. For offline/reproducible work, configure auto_download=False with a reviewed local table and record its coverage/accuracy limits; named-object/remote FITS operations are network accesses requiring task-appropriate authorization. Cross-matching returns nearest neighbors (possibly many-to-one), not confirmed physical identity; inspect epochs/proper motion, units, uncertainty and matching policy. Do not multiply existing unit-bearing columns by degrees again.
 
 ## Common Workflows
 
@@ -213,7 +218,7 @@ print(f"l={c_gal.l.deg}, b={c_gal.b.deg}")
 from astropy.time import Time
 from astropy.coordinates import EarthLocation, AltAz
 
-observing_time = Time('2023-06-15 23:00:00')
+observing_time = Time('2023-06-15 23:00:00', scale='utc')
 observing_location = EarthLocation(lat=40*u.deg, lon=-120*u.deg)
 aa_frame = AltAz(obstime=observing_time, location=observing_location)
 c_altaz = c.transform_to(aa_frame)
@@ -318,6 +323,8 @@ print(f"Found {len(cat1_matched)} matches")
 
 ## Reference Files
 
+These seven bundled files are short pointers/placeholders, not comprehensive local references. Follow the official documentation when needed; do not claim the detailed procedures are bundled.
+
 For detailed information on specific modules:
 - `references/units.md` - Units, quantities, conversions, and equivalencies
 - `references/coordinates.md` - Coordinate systems, transformations, and catalog matching
@@ -327,3 +334,7 @@ For detailed information on specific modules:
 - `references/time.md` - Time formats, scales, and calculations
 - `references/wcs_and_other_modules.md` - WCS, NDData, modeling, visualization, constants, and utilities
 
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

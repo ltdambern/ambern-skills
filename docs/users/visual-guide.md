@@ -1,26 +1,34 @@
-# Visual Quick Start Guide
+# Visual Guide: AAS Core and Skill Distribution
 
-**Learn by seeing!** This guide uses diagrams and visual examples to help you understand skills.
+This guide shows the primary AAS Core workflow and the supporting catalog and distribution surfaces.
 
 ---
+
+> Follow the [GitHub installation guide](getting-started.md#install-and-update-without-npm). For the installer commands below, first [prepare a source checkout](getting-started.md#use-the-installer-from-a-github-checkout).
 
 ## The Big Picture
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                    YOU (Developer)                          │
-│                          ↓                                  │
-│              "Help me build a payment system"               │
-│                          ↓                                  │
-├─────────────────────────────────────────────────────────────┤
-│                  AI ASSISTANT                               │
-│                          ↓                                  │
-│              Loads @stripe-integration skill                │
-│                          ↓                                  │
-│         Becomes an expert in Stripe payments                │
-│                          ↓                                  │
-│    Provides specialized help with code examples             │
-└─────────────────────────────────────────────────────────────┘
+PROJECT
+   │ inspected by Codex or Claude, not by AAS
+   ▼
+AGENT SEARCHES + READS COMPLETE LOCAL CATALOG
+   │
+   ▼
+CODEX OR CLAUDE CHOOSES EXACT SKILL IDS
+   │
+   ▼
+compose_stack ── validates · pins · never recommends
+   │
+   ▼
+AGENT PROPOSES aas-stack.json (no selection policy)
+   │
+   ├────────► WORKBENCH (optional browser-local review)
+   ▼
+CLI VALIDATE ──► CLI PLAN ──► HUMAN REVIEW
+
+Supported path: stop after plan review.
+Apply and recovery remain experimental.
 ```
 
 ---
@@ -28,13 +36,13 @@
 ## Repository Structure (Visual)
 
 ```
-antigravity-awesome-skills/
+agentic-awesome-skills/
 │
 ├── 📄 README.md                         ← Overview and quick start
 ├── 📄 CONTRIBUTING.md                  ← Contributor workflow
 ├── 📄 CATALOG.md                       ← Full generated catalog
 │
-├── 📁 skills/                          ← 1,250+ skills live here
+├── 📁 skills/                          ← 3,412+ skills live here
 │   │
 │   ├── 📁 brainstorming/
 │   │   └── 📄 SKILL.md                 ← Skill definition
@@ -47,7 +55,7 @@ antigravity-awesome-skills/
 │   │   └── 📁 2d-games/
 │   │       └── 📄 SKILL.md             ← Nested skills also supported
 │   │
-│   └── ... (1,200+ total)
+│   └── ... (3,412+ total)
 │
 ├── 📁 apps/
 │   └── 📁 web-app/                     ← Interactive browser
@@ -66,11 +74,11 @@ antigravity-awesome-skills/
 
 ---
 
-## How Skills Work (Flow Diagram)
+## Alternative: Direct Skill Distribution
 
 ```
 ┌──────────────┐
-│ 1. INSTALL   │  Copy skills to .agent/skills/
+│ 1. INSTALL   │  Install skills from GitHub for your tool
 └──────┬───────┘
        │
        ↓
@@ -90,7 +98,7 @@ antigravity-awesome-skills/
        │
        ↓
 ┌──────────────┐
-│ 5. RESULT    │  You get specialized help!
+│ 5. RESULT    │  The agent follows the selected instructions
 └──────────────┘
 ```
 
@@ -100,7 +108,7 @@ antigravity-awesome-skills/
 
 ```
                     ┌─────────────────────────┐
-                    │  1,250+ SKILLS          │
+                    │  3,412+ SKILLS          │
                     └────────────┬────────────┘
                                  │
         ┌────────────────────────┼────────────────────────┐
@@ -178,31 +186,30 @@ antigravity-awesome-skills/
 
 ## Installation (Visual Steps)
 
-### Step 1: Clone the Repository
+### Step 1: Install the Repository
 ```
 ┌─────────────────────────────────────────┐
 │ Terminal                                │
 ├─────────────────────────────────────────┤
-│ $ git clone https://github.com/        │
-│   sickn33/antigravity-awesome-skills    │
-│   .agent/skills                         │
+│   GitHub install guide               │
 │                                         │
-│ ✓ Cloning into '.agent/skills'...      │
-│ ✓ Done!                                 │
+│ ✓ Installing to                         │
+│   ~/.agents/skills/                     │
 └─────────────────────────────────────────┘
 ```
+
+If you want a workspace-style manual install instead, cloning into `.agent/skills/` is still a valid custom path for Antigravity.
 
 ### Step 2: Verify Installation
 ```
 ┌─────────────────────────────────────────┐
 │ File Explorer                           │
 ├─────────────────────────────────────────┤
-│ 📁 .agent/                              │
-│   └── 📁 skills/                        │
-│       ├── 📁 brainstorming/             │
-│       ├── 📁 stripe-integration/        │
-│       ├── 📁 react-best-practices/      │
-│       └── ... (1,200+ total)            │
+│ 📁 ~/.agents/skills/                    │
+│   ├── 📁 brainstorming/                 │
+│   ├── 📁 stripe-integration/            │
+│   ├── 📁 react-best-practices/          │
+│   └── ... (3,412+ total)                │
 └─────────────────────────────────────────┘
 ```
 
@@ -311,7 +318,7 @@ Open skills_index.json → Search for keyword → Find skill path
        │
        ↓
 ┌──────────────┐
-│ 4. TEST      │  Copy to .agent/skills/
+│ 4. TEST      │  Copy to your tool's installed skills path
 └──────┬───────┘  Try: @docker-mastery
        │
        ↓
@@ -435,7 +442,7 @@ START HERE
 ├─────────────────────────────────────────────────────────────┤
 │                                                             │
 │  📥 INSTALL                                                 │
-│  git clone [repo] .agent/skills                             │
+│  [GitHub install guide]                                    │
 │                                                             │
 │  🎯 USE                                                     │
 │  @skill-name [your request]                                 │
@@ -455,6 +462,7 @@ START HERE
 │                                                             │
 │  🆘 HELP                                                    │
 │  • docs/users/getting-started.md                            │
+│  • docs/users/faq.md                                        │
 │  • CONTRIBUTING.md                                          │
 │  • docs/contributors/skill-anatomy.md                       │
 │  • GitHub Issues - Ask questions                            │
@@ -470,19 +478,19 @@ START HERE
 Day 1: Install skills
   │
   └─→ "Wow, @brainstorming helped me design my app!"
-  
+
 Day 3: Use 5 different skills
   │
   └─→ "These skills save me so much time!"
-  
+
 Week 1: Create first skill
   │
   └─→ "I shared my expertise as a skill!"
-  
+
 Week 2: Skill gets merged
   │
   └─→ "My skill is helping others! 🎉"
-  
+
 Month 1: Regular contributor
   │
   └─→ "I've contributed 5 skills and improved docs!"

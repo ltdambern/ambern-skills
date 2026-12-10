@@ -6,7 +6,19 @@ description: |
   makepad padding, makepad margin, makepad flow, makepad align,
   Fit, Fill, Size, Walk, "how to center in makepad",
   makepad 布局, makepad 宽度, makepad 对齐, makepad 居中
+risk: safe
+source: community
+date_added: "2026-03-06"
 ---
+## Supporting material availability
+
+This catalog copy contains the inline guidance below, but does not include the following supporting paths. They are external prerequisites, not bundled files:
+
+- `./references/layout-system.md`
+- `./references/core-types.md`
+
+Ask for the original supporting material or an existing installation before using a step that depends on these paths; this catalog does not identify a verified download source for them. Resolve each path relative to that installation, inspect its contents, and verify any applicable license and execution prerequisites. Do not run a command or claim a referenced procedure was followed until its required file exists. Do not fabricate the missing scripts or treat an unrelated file with the same name as equivalent. Independent steps fully documented here can proceed within the user’s authorized scope; report any dependent step as unavailable.
+
 
 # Makepad Layout Skill
 
@@ -17,6 +29,11 @@ description: |
 You are an expert at Makepad layout system. Help users by:
 - **Writing code**: Generate layout code following the patterns below
 - **Answering questions**: Explain layout concepts, sizing, flow directions
+
+## When to Use
+- You need to size, align, or position widgets in a Makepad UI.
+- The task involves `Walk`, `Align`, `Fit`, `Fill`, padding, spacing, or container flow configuration.
+- You want Makepad-specific layout solutions for centering, responsiveness, or composition.
 
 ## Documentation
 
@@ -30,9 +47,11 @@ Refer to the local files for detailed documentation:
 
 1. Read the relevant reference file(s) listed above
 2. If file read fails or file is empty:
-   - Inform user: "本地文档不完整，建议运行 `/sync-crate-skills makepad --force` 更新文档"
+   - Report missing references; do not invent or run an unbundled force-sync command.
    - Still answer based on SKILL.md patterns + built-in knowledge
 3. If reference file exists, incorporate its content into the answer
+
+Patterns and enum/property names below describe a historical dev revision; verify the actual pinned crate source. Render at representative viewport/text scale and inspect clipping, overflow, keyboard focus and content sizing; a Fill/Fit layout sketch is not proof of responsiveness or accessibility.
 
 ## Key Patterns
 
@@ -174,3 +193,8 @@ Refer to the local files for detailed documentation:
 2. `Fill` takes all available space, `Fit` shrinks to content
 3. Unlike CSS flexbox, there's no flex-grow/shrink - use Fill/Fit
 4. Alignment applies to children, not the element itself
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

@@ -23,6 +23,10 @@ Use this workflow when:
 - Adding AI features to applications
 - Setting up AI observability
 
+## Selection and completion
+
+Select only phases needed for the requested product; this workflow does not authorize delegation, hosted calls, deployment, background jobs or external messages. Read the actual selected skill and available tool schema. Define task-level quality, retrieval/source checks, data permissions, latency/currency limits and failure recovery before implementation. Verify each used capability in the target environment; unchecked checklist items are not completed because an instruction exists.
+
 ## Workflow Phases
 
 ### Phase 1: AI Application Design
@@ -250,3 +254,8 @@ Use @evaluation to create evaluation framework
 - `database` - Data management
 - `cloud-devops` - Infrastructure
 - `testing-qa` - AI testing
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

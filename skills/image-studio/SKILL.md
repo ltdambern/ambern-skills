@@ -1,6 +1,6 @@
 ---
 name: image-studio
-description: Studio de geracao de imagens inteligente — roteamento automatico entre ai-studio-image (fotos humanizadas/influencer) e stability-ai (arte/ ilustracao/edicao). Detecta o tipo de imagem solicitada...
+description: "Studio de geracao de imagens inteligente — roteamento automatico entre ai-studio-image (fotos humanizadas/influencer) e stability-ai (arte/ ilustracao/edicao). Detecta o tipo de imagem solicitada e escolhe o modelo ideal automaticamente."
 risk: safe
 source: community
 date_added: '2026-03-06'
@@ -21,6 +21,8 @@ tools:
 # IMAGE-STUDIO: Gerador de Imagens Inteligente
 
 ## Overview
+
+Os scripts `generate.py`, templates e diretórios Windows citados não estão incluídos nesta árvore. Descubra as ferramentas realmente disponíveis e respeite o gerador escolhido pelo usuário/host. As versões, limites gratuitos, tempos e preços abaixo são exemplos históricos, não garantias atuais. Verifique documentação oficial antes de escolher um serviço; não troque para um fallback pago sem orçamento/autorização. Só envie imagens pessoais ou privadas a provedores autorizados. Informe falhas e caminhos/dimensões reais retornados pela ferramenta; não apresente um prompt como imagem gerada.
 
 Studio de geracao de imagens inteligente — roteamento automatico entre ai-studio-image (fotos humanizadas/influencer) e stability-ai (arte/ ilustracao/edicao). Detecta o tipo de imagem solicitada e escolhe o modelo ideal automaticamente. Geracao, edicao, upscale, remocao de fundo, inpainting e geracao de fotos realistas de pessoas em um unico workflow.
 
@@ -62,7 +64,7 @@ E uma FOTO REALISTA de pessoa/influencer?
 
 ---
 
-## Ai-Studio-Image (Gemini 2.0 Flash — Free)
+## Ai-Studio-Image (exemplo histórico de integração Gemini)
 
 **Especialidade:** Fotos hiper-realistas de pessoas com toque humano
 
@@ -75,7 +77,7 @@ E uma FOTO REALISTA de pessoa/influencer?
 | Foto produto com pessoa | "mulher segurando smartphone" |
 
 **Vantagens:**
-- Gratuito (gemini-2.0-flash-exp)
+- Modelo experimental histórico; disponibilidade e cobrança precisam de verificação
 - 5 camadas de humanizacao narrativa (device, lighting, imperfection, authenticity, environment)
 - 20 templates pre-configurados (10 influencer + 10 educacional)
 - Imperfeicoes sutis que tornam a foto credivel
@@ -84,7 +86,7 @@ E uma FOTO REALISTA de pessoa/influencer?
 - 1 imagem por vez, ~9s
 - ~1K resolucao
 - Nao suporta aspect_ratio customizado
-- 50 imgs/dia free tier
+- Quota depende do provedor/plano atual
 
 ---
 
@@ -110,12 +112,12 @@ photorealistic, anime, digital-art, oil-painting, watercolor, pixel-art, 3d-rend
 concept-art, comic, minimalist, fantasy, sci-fi, sketch, pop-art, noir
 
 **Limitacoes:**
-- Créditos (Community License)
+- Créditos e termos de API/licença do modelo são conceitos separados; verificar ambos
 - Nao especializado em fotos realistas de pessoas
 
 ---
 
-## 3.1 Geracao Simples
+### 3.1 Geracao Simples
 
 ```
 Usuario: "crie uma imagem de X"
@@ -128,7 +130,7 @@ Usuario: "crie uma imagem de X"
 6. Oferecer: variacoes, ajustes, versao alternativa
 ```
 
-## 3.2 Geracao Com Ai-Studio-Image
+### 3.2 Geracao Com Ai-Studio-Image
 
 Usar sistema de templates e prompt engine:
 
@@ -147,7 +149,7 @@ python generate.py --prompt "mulher jovem em home office, luz natural, laptop"
 python generate.py --prompt "..." --humanization maximum
 ```
 
-## 3.3 Geracao Com Stability-Ai
+### 3.3 Geracao Com Stability-Ai
 
 Mapear para modo correto:
 
@@ -216,7 +218,7 @@ extra fingers, bad anatomy, worst quality"
 
 ---
 
-## 5. Formato De Resposta
+## 2. Formato De Resposta
 
 ```
 IMAGE-STUDIO — [tipo de geracao]
@@ -278,7 +280,7 @@ Usuario: "foto profissional para LinkedIn"
 
 ---
 
-## 7. Fallback E Redundancia
+## 3. Fallback E Redundancia
 
 ```
 Se ai-studio-image falha (limite diario, erro de API):
@@ -296,7 +298,7 @@ Se ambos falham:
 
 ---
 
-## 8. Localizacao Das Skills
+## 4. Localizacao Das Skills
 
 ```
 ai-studio-image:
@@ -325,3 +327,8 @@ stability-ai:
 - `ai-studio-image` - Complementary skill for enhanced analysis
 - `comfyui-gateway` - Complementary skill for enhanced analysis
 - `stability-ai` - Complementary skill for enhanced analysis
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

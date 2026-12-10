@@ -1,5 +1,5 @@
-import React, { createContext, useContext, useState, ReactNode } from 'react';
-import { Language, translations } from './translations';
+import { createContext, useContext, useState, type ReactNode } from 'react';
+import { type Language, translations } from './translations';
 
 interface LanguageContextType {
   language: Language;
@@ -7,7 +7,19 @@ interface LanguageContextType {
   t: (key: string, vars?: Record<string, string | number>) => string;
 }
 
-const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
+function translate(language: Language, key: string, vars?: Record<string, string | number>) {
+  let text = translations[language][key as keyof typeof translations.en] ?? key;
+  for (const [name, value] of Object.entries(vars ?? {})) {
+    text = text.split('{' + name + '}').join(String(value));
+  }
+  return text;
+}
+
+const LanguageContext = createContext<LanguageContextType>({
+  language: 'en',
+  setLanguage: () => {},
+  t: (key, vars) => translate('en', key, vars),
+});
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState<Language>(() => {
@@ -29,13 +41,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   };
 
   const t = (key: string, vars?: Record<string, string | number>): string => {
-    let text = translations[language][key as keyof typeof translations.en] || key;
-    if (vars) {
-      Object.entries(vars).forEach(([k, v]) => {
-        text = text.replace(`{${k}}`, String(v));
-      });
-    }
-    return text;
+    return translate(language, key, vars);
   };
 
   return (
@@ -46,9 +52,5 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 }
 
 export function useLanguage() {
-  const context = useContext(LanguageContext);
-  if (context === undefined) {
-    throw new Error('useLanguage must be used within a LanguageProvider');
-  }
-  return context;
+  return useContext(LanguageContext);
 }

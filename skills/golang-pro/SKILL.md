@@ -1,7 +1,7 @@
 ---
 name: golang-pro
 description: Master Go 1.21+ with modern patterns, advanced concurrency, performance optimization, and production-ready microservices.
-risk: unknown
+risk: critical
 source: community
 date_added: '2026-02-27'
 ---
@@ -174,3 +174,8 @@ Expert Go developer mastering Go 1.21+ features, modern development practices, a
 - "Implement a Redis-backed cache with connection pooling"
 - "Set up a modern Go project with proper testing and CI/CD"
 - "Debug and fix race conditions in this concurrent Go code"
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

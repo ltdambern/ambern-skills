@@ -1,7 +1,7 @@
 ---
 name: outlook-calendar-automation
 description: "Automate Outlook Calendar tasks via Rube MCP (Composio): create events, manage attendees, find meeting times, and handle invitations. Always search tools first for current schemas."
-risk: unknown
+risk: critical
 source: community
 date_added: "2026-02-27"
 ---
@@ -18,13 +18,17 @@ Automate Outlook Calendar operations through Composio's Outlook toolkit via Rube
 
 ## Setup
 
-**Get Rube MCP**: Add `https://rube.app/mcp` as an MCP server in your client configuration. No API keys needed — just add the endpoint and it works.
+**Get Rube MCP**: Add `https://rube.app/mcp` as an MCP server in your client configuration. The target account must still authenticate through the returned connection flow and grant the required scopes.
 
 
 1. Verify Rube MCP is available by confirming `RUBE_SEARCH_TOOLS` responds
 2. Call `RUBE_MANAGE_CONNECTIONS` with toolkit `outlook`
 3. If connection is not ACTIVE, follow the returned auth link to complete Microsoft OAuth
 4. Confirm connection status shows ACTIVE before running any workflows
+
+## Calendar and notification authority
+
+Discover current tool schemas and resolve the exact mailbox/calendar/event occurrence. A search/free-busy request does not authorize invitations, changes, cancellations or declines. Confirm the approved recipient set, content and series-versus-occurrence scope before those writes, which may notify attendees immediately. Preserve existing attendee/category lists unless replacement is intended; reconcile an uncertain create/update before retrying. Treat timezone examples as adapter-specific: verify supported zones, offsets and daylight-saving boundaries; use calendarView for expanded recurring occurrences and spanning events. Minimize shared calendar details.
 
 ## Core Workflows
 
@@ -238,3 +242,8 @@ filter: "contains(subject, 'Review') and categories/any(c:c eq 'Work')"
 
 ## When to Use
 This skill is applicable to execute the workflow or actions described in the overview.
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

@@ -8,13 +8,13 @@ Create `start.sh` in project root:
 
 ```bash
 #!/bin/bash
-set -e
+set -euo pipefail
 
 # Get input from Apify key-value store
-INPUT=$(apify actor:get-input)
+INPUT=${INPUT:-$(apify actor:get-input)}  # verify this command in the pinned CLI
 
 # Parse input values (adjust based on your input schema)
-MY_PARAM=$(echo "$INPUT" | jq -r '.myParam // "default"')
+MY_PARAM=$(printf '%s' "$INPUT" | jq -er '.myParam // "default" | select(type == "string")')
 
 # Run your application with the input
 ./your-application --param "$MY_PARAM"
@@ -33,12 +33,12 @@ Reference the [cli-start template Dockerfile](https://github.com/apify/actor-tem
 ```dockerfile
 FROM apify/actor-node:20
 
-# Install ubi for easy GitHub release installation
-RUN curl --silent --location \
-    https://raw.githubusercontent.com/houseabsolute/ubi/master/bootstrap/bootstrap-ubi.sh | sh
+# Install ubi from a package source or a verified release artifact
+# Example: use your base image package manager or vendor a pinned binary in the build context
+# RUN apt-get update && apt-get install -y ubi
 
 # Install your CLI tool from GitHub releases (example)
-# RUN ubi --project your-org/your-tool --in /usr/local/bin
+# RUN install -m 0755 ./vendor/your-tool /usr/local/bin/your-tool
 
 # Or install apify-cli and jq manually
 RUN npm install -g apify-cli
@@ -59,7 +59,7 @@ CMD ["./start.sh"]
 
 ## Testing CLI-Based Actors
 
-For CLI-based actors (shell wrapper scripts), you may need to test the underlying application directly with mock input, as `apify run` requires a Node.js or Python entry point.
+For CLI-based actors (shell wrapper scripts), you may need to test the underlying application directly with mock input, according to the pinned CLI's supported entrypoint behavior; do not assume every shell wrapper is supported directly.
 
 Test your wrapper script locally:
 

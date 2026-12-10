@@ -23,6 +23,10 @@ Use this workflow when:
 - Full-stack feature development
 - Cross-platform application development
 
+## Scope and completion
+
+Select only phases needed for the user’s request. Skill names are references, not installed tools or delegation authority; read selected current skills before use. This workflow does not authorize paid services, production deployment, external messaging or destructive changes. Tie completion to observed checks and preserve existing project version constraints rather than adopting historical stack examples.
+
 ## Workflow Phases
 
 ### Phase 1: Project Setup and Scaffolding
@@ -260,3 +264,8 @@ Before moving to next phase, verify:
 - `security-audit` - Security testing workflow
 - `testing-qa` - Comprehensive testing workflow
 - `documentation` - Documentation generation workflow
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

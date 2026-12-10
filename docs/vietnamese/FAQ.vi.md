@@ -1,6 +1,8 @@
 # ❓ Câu hỏi thường gặp (FAQ)
 
-**Bạn có thắc mắc?** Bạn không hề cô đơn! Dưới đây là câu trả lời cho những câu hỏi thường gặp nhất về Antigravity Awesome Skills.
+> AAS Core và danh mục được phân phối qua GitHub Releases. Việc phát hành `aas_core` qua npm đã dừng vĩnh viễn. Để dùng danh mục đầy đủ, hãy [chuẩn bị bản sao của bản phát hành](https://aaskills.tech/docs/getting-started/#prepare-the-github-release-checkout), rồi làm theo hướng dẫn cho [Codex](https://aaskills.tech/docs/codex-cli-skills/) hoặc [Claude Code](https://aaskills.tech/docs/claude-code-skills/) để xem trước và phê duyệt cấu hình MCP, kiểm tra kết nối, duyệt các kỹ năng đã chọn và xem trước kế hoạch. Có thể cài trực tiếp khi đã biết kỹ năng cần dùng.
+
+**Bạn có thắc mắc?** Bạn không hề cô đơn! Dưới đây là câu trả lời cho những câu hỏi thường gặp nhất về Agentic Awesome Skills.
 
 ---
 
@@ -11,9 +13,9 @@
 Skills là các tệp hướng dẫn chuyên biệt dạy cho các trợ lý AI cách xử lý những tác vụ cụ thể. Hãy coi chúng như những mô-đun kiến thức chuyên gia mà AI của bạn có thể tải khi cần.  
 **Một so sánh đơn giản:** Giống như việc bạn tham khảo ý kiến của các chuyên gia khác nhau (luật sư, bác sĩ, thợ máy), những kỹ năng này giúp AI của bạn trở thành chuyên gia trong các lĩnh vực khác nhau khi bạn cần.
 
-### Tôi có cần phải cài đặt tất cả hơn 560 skills không?
+### Tôi có cần phải cài đặt tất cả hơn 1,936 skills không?
 
-**Không!** Khi bạn clone (tải bản sao) repository này, tất cả các kỹ năng đều có sẵn, nhưng AI của bạn chỉ tải chúng khi bạn yêu cầu rõ ràng bằng lệnh `@ten-skill`.  
+**Không!** Khi bạn cài đặt repository này, tất cả các kỹ năng đều có sẵn, nhưng AI của bạn chỉ tải chúng khi bạn yêu cầu rõ ràng bằng lệnh `@ten-skill`.
 Nó giống như việc sở hữu một thư viện - tất cả sách đều ở đó, nhưng bạn chỉ đọc những cuốn bạn cần thôi.  
 **Mẹo:** Sử dụng [Bản mẫu Khởi đầu (Starter Packs)](BUNDLES.vi.md) để chỉ cài đặt những gì phù hợp với vai trò của bạn.
 
@@ -25,7 +27,14 @@ Nó giống như việc sở hữu một thư viện - tất cả sách đều �
 - ✅ **Cursor** (IDE tích hợp AI)
 - ✅ **Antigravity IDE**
 - ✅ **OpenCode**
-- ⚠️ **GitHub Copilot** (Hỗ trợ một phần qua việc copy-paste)
+- 🧪 **GitHub Copilot** (hỗ trợ preview qua GitHub CLI `gh skill`)
+
+Với Copilot, `gh skill` hiện vẫn ở trạng thái preview. Repository lớn này có cả bản canonical và bản mirror trong plugin, vì vậy hãy dùng đường dẫn chính xác; chỉ dùng `--all` khi bạn thực sự muốn cài mọi bản được phát hiện:
+
+```bash
+gh skill preview sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md
+gh skill install sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md --agent github-copilot --scope user --pin v14.2.0
+```
 
 ### Những kỹ năng này có được sử dụng miễn phí không?
 
@@ -41,15 +50,17 @@ Bản thân các file skill được lưu trữ cục bộ trên máy tính củ
 
 ---
 
-## 🔒 Bảo mật & Tin cậy (Cập nhật V4)
+## 🔒 Bảo mật & Tin cậy
 
 ### Các Nhãn rủi ro (Risk Labels) có ý nghĩa gì?
 
-Chúng tôi phân loại các kỹ năng để bạn biết mình đang chạy cái gì:
+Chúng tôi phân loại các kỹ năng để bạn biết mình đang chạy cái gì. Các giá trị này khớp trực tiếp với trường `risk:` trong frontmatter của mỗi `SKILL.md`:
 
-- ⚪ **Safe (Trắng/Xanh)**: Các kỹ năng chỉ đọc, lập kế hoạch hoặc vô hại.
-- 🔴 **Risk (Đỏ)**: Các kỹ năng sửa đổi file (xóa), sử dụng công cụ quét mạng, hoặc thực hiện các hành động có tính phá hủy. **Hãy sử dụng thận trọng.**
-- 🟣 **Official (Tím)**: Được duy trì bởi các nhà cung cấp tin cậy (Anthropic, DeepMind, v.v.).
+- ⚪ **`unknown`**: Nội dung cũ hoặc chưa được phân loại. Hãy xem xét skill thủ công trước khi dùng.
+- 🟢 **`none`**: Nội dung tham khảo hoặc lập kế hoạch thuần túy; không có lệnh shell, thay đổi trạng thái hoặc truy cập mạng.
+- 🔵 **`safe`**: Hướng dẫn không phá hủy như lệnh chỉ đọc, lập kế hoạch, review code hoặc phân tích.
+- 🟠 **`critical`**: Skill sửa đổi file, xóa dữ liệu, dùng công cụ quét mạng hoặc thực hiện hành động có thể phá hủy. **Hãy sử dụng thận trọng.**
+- 🔴 **`offensive`**: Kỹ thuật tấn công bảo mật như pentesting hoặc khai thác. **Chỉ dùng khi được cấp phép** và luôn xác nhận mục tiêu nằm trong phạm vi cho phép.
 
 ### Những kỹ năng này có thể hack máy tính của tôi không?
 
@@ -62,35 +73,43 @@ _Luôn kiểm tra nhãn rủi ro và xem xét mã nguồn trước khi dùng._
 
 ### Tôi nên cài đặt các kỹ năng này ở đâu?
 
-Đường dẫn phổ biến nhất hoạt động với mạng lưới các công cụ AI là `.agent/skills/`:
+Đường dẫn mặc định của installer là `~/.agents/skills/` cho Antigravity global:
 
 ```bash
-git clone https://github.com/sickn33/antigravity-awesome-skills.git .agent/skills
+node "$AAS_SOURCE/tools/bin/install.js" --tag v22.0.0
 ```
 
 **Các đường dẫn cụ thể cho từng công cụ:**
 
 - Claude Code: `.claude/skills/`
 - Gemini CLI: `.gemini/skills/`
-- Cursor: `.cursor/skills/` hoặc gốc của dự án.
+- Codex CLI: `.codex/skills/`
+- Kiro CLI / IDE: `~/.kiro/skills/` hoặc `.kiro/skills/`
+- Antigravity: `~/.agents/skills/` hoặc `.agent/skills/`
+- Antigravity CLI (`agy`): `~/.gemini/antigravity-cli/skills/`
+- Cursor: `.cursor/skills/`
+- OpenCode: `.agents/skills/`
+- AdaL CLI: `.adal/skills/`
 
 ### Repo này có hoạt động trên Windows không?
 
-**Có**, nhưng một số kỹ năng "Official" (chính thức) sử dụng **symlinks** (liên kết tượng trưng) mà Windows xử lý không tốt theo mặc định.  
-Hãy chạy git clone với lệnh sau:
+**Có.** Hãy dùng lệnh cài đặt chuẩn:
 
 ```bash
-git clone -c core.symlinks=true https://github.com/sickn33/antigravity-awesome-skills.git .agent/skills
+node "$AAS_SOURCE/tools/bin/install.js" --tag v22.0.0
 ```
 
-Hoặc bật "Chế độ Nhà phát triển" (Developer Mode) trong phần Cài đặt của Windows.
+Không còn cần workaround cũ `core.symlinks=true` hoặc bật Developer Mode chỉ để cài repository này.
 
 ### Làm thế nào để cập nhật các kỹ năng?
 
-Chuyển hướng đến thư mục chứa kỹ năng của bạn và kéo (pull) những thay đổi mới nhất:
+Chạy lại installer để lấy phiên bản mới nhất, hoặc nếu bạn cài bằng git clone thì pull trong thư mục đã clone:
 
 ```bash
-cd .agent/skills
+node "$AAS_SOURCE/tools/bin/install.js" --tag v22.0.0
+
+# hoặc, nếu bạn tự clone repository:
+cd ~/.agents/skills
 git pull origin main
 ```
 
@@ -116,7 +135,7 @@ Sử dụng biểu tượng `@` theo sau là tên skill:
 
 ### Làm thế nào để tôi biết nên dùng kỹ năng nào?
 
-1. **Duyệt qua danh mục**: Xem [Danh mục Skill (Skill Catalog)](../CATALOG.vi.md).
+1. **Duyệt qua danh mục**: Xem [Danh mục Skill (Skill Catalog)](../../CATALOG.md).
 2. **Tìm kiếm**: `ls skills/ | grep "từ-khóa"`
 3. **Hỏi AI của bạn**: "Bạn có kỹ năng nào để kiểm thử (testing) không?"
 
@@ -128,13 +147,13 @@ Sử dụng biểu tượng `@` theo sau là tên skill:
 
 **Các nguyên nhân có thể xảy ra:**
 
-1. **Sai đường dẫn cài đặt**: Kiểm tra tài liệu hướng dẫn của công cụ bạn dùng. Hãy thử `.agent/skills/`.
+1. **Sai đường dẫn cài đặt**: Kiểm tra tài liệu hướng dẫn của công cụ bạn dùng. Hãy thử installer mặc định `~/.agents/skills/` hoặc cờ theo công cụ phù hợp.
 2. **Cần khởi động lại**: Khởi động lại AI/IDE sau khi cài đặt.
 3. **Lỗi đánh máy**: Bạn có gõ lầm `@brain-storming` thay vì `@brainstorming` không?
 
 ### Một kỹ năng đưa ra lời khuyên sai hoặc lỗi thời
 
-Hãy [Mở một issue](https://github.com/sickn33/antigravity-awesome-skills/issues)!  
+Hãy [Mở một issue](https://github.com/sickn33/agentic-awesome-skills/issues)!  
 Vui lòng gửi kèm:
 
 - Skill nào?
@@ -152,19 +171,19 @@ Vui lòng gửi kèm:
 - Sửa lỗi đánh máy.
 - Thêm ví dụ.
 - Cải thiện tài liệu hướng dẫn.  
-Hãy xem [CONTRIBUTING.md](../CONTRIBUTING.vi.md) để biết hướng dẫn chi tiết.
+Hãy xem [CONTRIBUTING.md](../../CONTRIBUTING.md) để biết hướng dẫn chi tiết.
 
 ### Pull Request (PR) của tôi thất bại khi kiểm tra "Quality Bar". Tại sao?
 
-Phiên bản V3 áp dụng kiểm soát chất lượng tự động. Skill của bạn có thể đang thiếu:
+Quality Bar áp dụng kiểm soát chất lượng tự động. Skill của bạn có thể đang thiếu:
 
 1. Một `description` (mô tả) hợp lệ.
 2. Các ví dụ sử dụng.  
-Hãy chạy `python3 scripts/validate_skills.py` cục bộ để kiểm tra trước khi đẩy code lên.
+Hãy chạy `npm run validate` cục bộ để kiểm tra trước khi đẩy code lên.
 
 ### Tôi có thể cập nhật các kỹ năng "Official" không?
 
-**Không.** Các kỹ năng chính thức (trong thư mục `skills/official/`) được đồng bộ từ các nhà cung cấp. Thay vào đó, hãy mở một issue để báo lỗi.
+**Không trực tiếp.** Các skill nhập từ nguồn bên ngoài được phân biệt bằng frontmatter như `source`, `source_repo` và `source_type`. Nếu một skill bắt nguồn từ nhà cung cấp hoặc repository khác, hãy mở issue hoặc PR nhỏ kèm nguồn rõ ràng thay vì sửa tùy tiện.
 
 ---
 
@@ -175,4 +194,4 @@ Hãy chạy `python3 scripts/validate_skills.py` cục bộ để kiểm tra tr�
 - Thử `@test-driven-development` để code có chất lượng tốt hơn.
 - Khám phá `@skill-creator` để tự tạo kỹ năng của riêng bạn.
 
-**Vẫn còn thắc mắc?** [Mở một cuộc thảo luận (Discussion)](https://github.com/sickn33/antigravity-awesome-skills/discussions) và chúng tôi sẽ giúp bạn! 🙌
+**Vẫn còn thắc mắc?** [Mở một cuộc thảo luận (Discussion)](https://github.com/sickn33/agentic-awesome-skills/discussions) và chúng tôi sẽ giúp bạn! 🙌

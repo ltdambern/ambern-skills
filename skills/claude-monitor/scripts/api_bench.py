@@ -22,9 +22,8 @@ from datetime import datetime
 
 try:
     import psutil
-except ImportError:
-    subprocess.check_call([sys.executable, "-m", "pip", "install", "psutil", "--quiet"])
-    import psutil
+except ImportError as exc:
+    raise SystemExit("Missing psutil: install a reviewed pinned version in an isolated environment before running") from exc
 
 
 ENDPOINTS = [
@@ -32,6 +31,17 @@ ENDPOINTS = [
     {"name": "Anthropic CDN", "host": "cdn.anthropic.com", "port": 443},
     {"name": "Google DNS", "host": "8.8.8.8", "port": 53},
 ]
+
+
+def create_tls_context():
+    """Cria contexto TLS restringindo conexoes a TLS 1.2+."""
+    context = ssl.create_default_context()
+    if hasattr(ssl, "TLSVersion"):
+        context.minimum_version = ssl.TLSVersion.TLSv1_2
+    else:
+        context.options |= getattr(ssl, "OP_NO_TLSv1", 0)
+        context.options |= getattr(ssl, "OP_NO_TLSv1_1", 0)
+    return context
 
 
 def test_tcp_latency(host, port, timeout=5):
@@ -49,7 +59,7 @@ def test_tcp_latency(host, port, timeout=5):
 def test_tls_handshake(host, port=443, timeout=5):
     """Testa tempo do handshake TLS."""
     try:
-        context = ssl.create_default_context()
+        context = create_tls_context()
         start = time.time()
         with socket.create_connection((host, port), timeout=timeout) as sock:
             with context.wrap_socket(sock, server_hostname=host) as ssock:
@@ -113,7 +123,7 @@ def run_benchmark(samples=5):
             latencies.append(result)
             time.sleep(0.2)
 
-        valid = [r["latency_ms"] for r in latencies if r["reachable"] and r["latency_ms"]]
+        valid = [r["latency_ms"] for r in latencies if r["reachable"] and r["latency_ms"] is not None]
 
         ep_result = {
             "name": ep["name"],
@@ -138,7 +148,7 @@ def run_benchmark(samples=5):
     if api_ep.get("avg_ms") is None:
         results["diagnosis"] = {
             "status": "critical",
-            "message": "API do Claude INACESSIVEL. Verifique sua conexao de internet.",
+            "message": "Conexao TCP ao endpoint falhou; saude da API nao determinada. Verifique sua conexao de internet.",
         }
     elif api_ep["avg_ms"] > 500:
         results["diagnosis"] = {
@@ -161,7 +171,7 @@ def run_benchmark(samples=5):
             "status": "ok",
             "message": (
                 f"Conexao excelente ({api_ep['avg_ms']}ms). "
-                f"A rede NAO e o gargalo."
+                f"Conexao TCP rapida; nao mede inferencia, HTTP ou estabilidade da API."
             ),
         }
 
@@ -227,7 +237,9 @@ def main():
     parser.add_argument("--json", action="store_true", help="Output JSON")
     args = parser.parse_args()
 
-    print(f"Testando conectividade ({args.samples} amostras por endpoint)...\n")
+    if not 1 <= args.samples <= 100:
+        parser.error("--samples must be 1..100")
+    print(f"Testando conectividade ({args.samples} amostras por endpoint)...\n", file=sys.stderr)
     results = run_benchmark(args.samples)
 
     if args.json:

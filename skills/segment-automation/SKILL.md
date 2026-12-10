@@ -1,7 +1,7 @@
 ---
 name: segment-automation
 description: "Automate Segment tasks via Rube MCP (Composio): track events, identify users, manage groups, page views, aliases, batch operations. Always search tools first for current schemas."
-risk: unknown
+risk: critical
 source: community
 date_added: "2026-02-27"
 ---
@@ -25,6 +25,10 @@ Automate Segment customer data platform operations through Composio's Segment to
 2. Call `RUBE_MANAGE_CONNECTIONS` with toolkit `segment`
 3. If connection is not ACTIVE, follow the returned auth link to complete Segment authentication
 4. Confirm connection status shows ACTIVE before running any workflows
+
+## Source, identity and privacy scope
+
+Confirm the exact source/workspace/environment and downstream destinations. Test events can trigger customer messaging and pollute production metrics; use an approved test source and synthetic IDs. Sending traits/context requires appropriate consent and data-sharing authorization, not merely a configured destination. Preview identity merges/source updates and reconcile stable message IDs before uncertain retries. Inspect actual schemas and destination semantics for deletion/null traits and alias behavior; acceptance is not delivery.
 
 ## Core Workflows
 
@@ -151,7 +155,7 @@ Automate Segment customer data platform operations through Composio's Segment to
 - ALIAS is a one-way operation; cannot be undone
 - `previousId` is the anonymous/old ID, `userId` is the new/identified ID
 - Not all destinations support alias calls; check destination documentation
-- ALIAS should be called once when a user first identifies (e.g., signs up)
+- Use alias only when required by the actual destination identity model; do not assume every signup needs an irreversible merge.
 - Source updates may affect data collection; review changes carefully
 
 ## Common Patterns
@@ -162,7 +166,7 @@ Standard Segment user lifecycle:
 ```
 1. Anonymous user visits -> PAGE call with anonymousId
 2. User interacts -> TRACK call with anonymousId
-3. User signs up -> ALIAS (anonymousId -> userId), then IDENTIFY with traits
+3. User signs up -> IDENTIFY with stable userId; alias only if the configured destination identity flow requires it
 4. User takes action -> TRACK call with userId
 5. User joins org -> GROUP call linking userId to groupId
 ```
@@ -227,3 +231,8 @@ Segment recommends consistent event naming:
 
 ## When to Use
 This skill is applicable to execute the workflow or actions described in the overview.
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

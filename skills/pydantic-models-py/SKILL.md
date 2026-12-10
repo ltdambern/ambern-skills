@@ -1,7 +1,7 @@
 ---
 name: pydantic-models-py
-description: "Create Pydantic models following the multi-model pattern with Base, Create, Update, Response, and InDB variants. Use when defining API request/response schemas, database models, or data validation ..."
-risk: unknown
+description: "Create Pydantic models following the multi-model pattern for clean API contracts."
+risk: critical
 source: community
 date_added: "2026-02-27"
 ---
@@ -12,9 +12,7 @@ Create Pydantic models following the multi-model pattern for clean API contracts
 
 ## Quick Start
 
-Copy the template from assets/template.py and replace placeholders:
-- `{{ResourceName}}` → PascalCase name (e.g., `Project`)
-- `{{resource_name}}` → snake_case name (e.g., `project`)
+Use the inline model patterns below and adapt class names and fields to the actual API contract. Inspect the installed Pydantic version before selecting configuration syntax; these fragments require the imports and application types shown by your project. Do not assume a standalone template file is bundled.
 
 ## Multi-Model Pattern
 
@@ -62,3 +60,8 @@ class MyInDB(MyResponse):
 
 ## When to Use
 This skill is applicable to execute the workflow or actions described in the overview.
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

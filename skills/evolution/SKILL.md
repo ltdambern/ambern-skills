@@ -1,15 +1,19 @@
 ---
 name: evolution
-description: |
-  CRITICAL: Use for makepad-skills self-evolution and contribution. Triggers on:
-  evolve, evolution, contribute, contribution, self-improve, self-improvement,
-  add pattern, new pattern, capture learning, document solution,
-  hooks, hook system, auto-trigger, skill...
+description: "This skill provides a reviewable workflow for maintaining makepad-skills during development. It does not install automatic evolution by itself."
+risk: critical
+source: community
+date_added: "2026-03-06"
 ---
 
 # Makepad Skills Evolution
 
-This skill enables makepad-skills to self-improve continuously during development.
+This skill provides a reviewable workflow for maintaining makepad-skills during development. It does not install automatic evolution by itself.
+
+## When to Use
+- You are maintaining `makepad-skills` and want the skill library to improve itself during development.
+- You need the workflow for deciding when a new pattern should become a skill update or hook-driven evolution.
+- You are working on self-correction, self-validation, or version adaptation for the skill set.
 
 ## Quick Navigation
 
@@ -25,13 +29,20 @@ This skill enables makepad-skills to self-improve continuously during developmen
 
 ---
 
+Only update the explicitly requested skill repository. A discovered lesson alone does not authorize persistent memory edits, installed-skill changes, hooks, commits or remote publication. Keep reusable evidence separate from project secrets and private source.
+
 ## Hooks-Based Auto-Triggering
 
-For reliable automatic triggering, use Claude Code hooks. Install with `--with-hooks`:
+Hook files are not bundled in this catalog copy. If hook setup is requested, obtain a reviewed immutable upstream revision, inspect the installer and every hook it fetches, and preserve existing host settings. The following historical installer URL is a source pointer, not permission to run mutable remote code. Install with `--with-hooks` only after that review:
 
 ```bash
 # Install makepad-skills with hooks enabled
-curl -fsSL https://raw.githubusercontent.com/ZhangHanDong/makepad-skills/main/install.sh | bash -s -- --with-hooks
+tmpdir="$(mktemp -d)"
+trap 'rm -rf "$tmpdir"' EXIT
+curl -fsSLo "$tmpdir/makepad-skills-install.sh" https://raw.githubusercontent.com/ZhangHanDong/makepad-skills/main/install.sh
+cat "$tmpdir/makepad-skills-install.sh"  # review the full installer before executing
+# Execute only the reviewed revision after explicit hook-install authorization:
+# bash "$tmpdir/makepad-skills-install.sh" --with-hooks
 ```
 
 This will install hooks to `.claude/hooks/` and configure `.claude/settings.json`:
@@ -226,21 +237,21 @@ git push origin evolution/add-loading-pattern
 
 ## Self-Correction
 
-When skill content causes errors, automatically correct it.
+When skill content appears to cause errors, confirm the cause and prepare a focused correction within the authorized maintenance scope.
 
 ### Trigger Conditions
 
 ```
 User follows skill advice → Code fails to compile/run → Claude identifies skill was wrong
                                                       ↓
-                                         AUTO: Correct skill immediately
+                                         Prepare evidence-backed correction for review
 ```
 
 ### Correction Flow
 
 1. **Detect** - Skill advice led to an error
 2. **Verify** - Confirm the skill content is wrong
-3. **Correct** - Update the skill file with fix
+3. **Correct** - Update the authorized source skill with the verified fix; do not silently edit installed or unrelated skills
 
 ### Correction Marker Format
 
@@ -284,7 +295,7 @@ Provide version-specific guidance for different Makepad branches.
 
 | Branch | Status | Notes |
 |--------|--------|-------|
-| main | Stable | Production ready |
+| main | Verify at the selected revision | Branch name alone does not establish stability |
 | dev | Active | Latest features, may break |
 | rik | Legacy | Older API style |
 
@@ -409,10 +420,15 @@ After each Makepad development session, consider:
 - [ ] Did I learn something about packaging/deployment?
 - [ ] Would any of this help other Makepad developers?
 
-If yes to any, evolve the appropriate skill!
+If yes to any, propose an evidence-backed update; perform it only within the user's requested maintenance scope.
 
 ## References
 
 - [makepad-skills repository](https://github.com/ZhangHanDong/makepad-skills)
 - [Makepad documentation](https://github.com/makepad/makepad)
 - [Project Robius](https://github.com/project-robius)
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

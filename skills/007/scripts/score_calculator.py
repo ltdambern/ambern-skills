@@ -16,6 +16,8 @@ Usage:
     python score_calculator.py --target /path/to/project --verbose
 """
 
+import contextlib
+import io
 import argparse
 import json
 import os
@@ -23,6 +25,24 @@ import re
 import sys
 import time
 from pathlib import Path
+
+
+def safe_user_path(path_value, base_dir="."):
+    """Resolve a CLI path under the current workspace."""
+    if base_dir != ".":
+        raise ValueError("Custom base directories are not supported for CLI paths")
+    base_path = Path.cwd().resolve()
+    resolved_path = Path(path_value).expanduser().resolve()
+    try:
+        resolved_path.relative_to(base_path)
+    except ValueError as exc:
+        raise ValueError(f"Path escapes allowed directory: {path_value}") from exc
+    return resolved_path
+
+def _run_scanner(scanner, **kwargs):
+    """Capture scanner chatter so the parent emits one redacted JSON document."""
+    with contextlib.redirect_stdout(io.StringIO()):
+        return scanner(**kwargs)
 
 # ---------------------------------------------------------------------------
 # Imports from the 007 config hub (same directory)
@@ -63,6 +83,17 @@ import quick_scan  # noqa: E402
 # Logger
 # ---------------------------------------------------------------------------
 logger = setup_logging("007-score-calculator")
+
+_SENSITIVE_FINDING_KEYS = {
+    "snippet",
+    "secret",
+    "token",
+    "password",
+    "access_token",
+    "app_secret",
+    "authorization_code",
+    "client_secret",
+}
 
 
 # ---------------------------------------------------------------------------
@@ -130,18 +161,17 @@ def _collect_source_files(target: Path) -> list[Path]:
     files: list[Path] = []
     max_files = LIMITS["max_files_per_scan"]
 
-    for root, dirs, filenames in os.walk(target):
-        dirs[:] = [d for d in dirs if d not in SKIP_DIRECTORIES]
-        for fname in filenames:
-            if len(files) >= max_files:
-                return files
-            fpath = Path(root) / fname
-            suffix = fpath.suffix.lower()
-            name = fpath.name.lower()
-            for ext in SCANNABLE_EXTENSIONS:
-                if name.endswith(ext) or suffix == ext:
-                    files.append(fpath)
-                    break
+    for fpath in safe_user_path(target).rglob("*"):
+        if fpath.is_symlink() or not fpath.is_file() or any(part in SKIP_DIRECTORIES for part in fpath.parts):
+            continue
+        if len(files) >= max_files:
+            return files
+        suffix = fpath.suffix.lower()
+        name = fpath.name.lower()
+        for ext in SCANNABLE_EXTENSIONS:
+            if name.endswith(ext) or suffix == ext:
+                files.append(fpath)
+                break
 
     return files
 
@@ -332,6 +362,8 @@ def _save_score_history(
 
     # Read existing history (JSON array)
     history: list[dict] = []
+    if SCORE_HISTORY_PATH.is_symlink():
+        raise ValueError("Refusing symlink score history")
     if SCORE_HISTORY_PATH.exists():
         try:
             raw = SCORE_HISTORY_PATH.read_text(encoding="utf-8")
@@ -358,6 +390,51 @@ def _bar(score: float, width: int = 20) -> str:
     """Render a simple ASCII progress bar."""
     filled = int(score / 100 * width)
     return "[" + "#" * filled + "." * (width - filled) + "]"
+
+
+def _redact_report_value(value):
+    """Recursively redact sensitive values from report payloads."""
+    if isinstance(value, dict):
+        return {key: "[redacted]" if str(key).lower() in _SENSITIVE_FINDING_KEYS else _redact_report_value(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_redact_report_value(item) for item in value]
+    return value
+
+
+def redact_findings_for_report(findings: list[dict]) -> list[dict]:
+    """Return findings safe to serialize in user-facing reports."""
+    redacted: list[dict] = []
+
+    for finding in findings:
+        safe_finding: dict = {}
+        finding_type = str(finding.get("type", "")).lower()
+
+        for key, value in finding.items():
+            key_lower = key.lower()
+            if key_lower in _SENSITIVE_FINDING_KEYS:
+                safe_finding[key] = "[redacted]"
+                continue
+            if finding_type == "secret" and key_lower in {"entropy", "match", "raw", "value"}:
+                safe_finding[key] = "[redacted]"
+                continue
+            safe_finding[key] = _redact_report_value(value)
+
+        redacted.append(safe_finding)
+
+    return redacted
+
+
+def build_safe_scanner_summaries(scanner_summaries: dict[str, dict]) -> dict[str, dict]:
+    """Return scanner summaries with primitive numeric values only."""
+    safe_summaries: dict[str, dict] = {}
+
+    for scanner_name, summary in scanner_summaries.items():
+        safe_summaries[scanner_name] = {
+            "findings": int(summary.get("findings", 0)),
+            "score": float(summary.get("score", 0)),
+        }
+
+    return safe_summaries
 
 
 def format_text_report(
@@ -430,6 +507,7 @@ def build_json_report(
     elapsed: float,
 ) -> dict:
     """Build a structured JSON report."""
+    safe_findings = redact_findings_for_report(all_findings)
     return {
         "report": "score_calculator",
         "target": target,
@@ -444,7 +522,7 @@ def build_json_report(
             "emoji": verdict["emoji"],
         },
         "scanner_summaries": scanner_summaries,
-        "findings": all_findings,
+        "findings": safe_findings,
     }
 
 
@@ -472,7 +550,7 @@ def run_score(
 
     ensure_directories()
 
-    target = Path(target_path).resolve()
+    target = safe_user_path(target_path).resolve()
     if not target.exists():
         logger.error("Target path does not exist: %s", target)
         sys.exit(1)
@@ -493,13 +571,13 @@ def run_score(
     # 1a. Secrets scanner
     logger.info("Running secrets scanner...")
     try:
-        secrets_report = secrets_scanner.run_scan(
+        secrets_report = _run_scanner(secrets_scanner.run_scan,
             target_path=target_str,
             output_format="json",
             verbose=verbose,
         )
-    except SystemExit:
-        secrets_report = {"findings": [], "score": 50, "total_findings": 0}
+    except SystemExit as exc:
+        raise RuntimeError("Secrets scan failed; score unavailable") from exc
 
     secrets_findings = secrets_report.get("findings", [])
     scanner_summaries["secrets_scanner"] = {
@@ -510,13 +588,13 @@ def run_score(
     # 1b. Dependency scanner
     logger.info("Running dependency scanner...")
     try:
-        dep_report = dependency_scanner.run_scan(
+        dep_report = _run_scanner(dependency_scanner.run_scan,
             target_path=target_str,
             output_format="json",
             verbose=verbose,
         )
-    except SystemExit:
-        dep_report = {"findings": [], "score": 50, "total_findings": 0}
+    except SystemExit as exc:
+        raise RuntimeError("Scanner failed; score unavailable") from exc
 
     dep_findings = dep_report.get("findings", [])
     scanner_summaries["dependency_scanner"] = {
@@ -527,13 +605,13 @@ def run_score(
     # 1c. Injection scanner
     logger.info("Running injection scanner...")
     try:
-        inj_report = injection_scanner.run_scan(
+        inj_report = _run_scanner(injection_scanner.run_scan,
             target_path=target_str,
             output_format="json",
             verbose=verbose,
         )
-    except SystemExit:
-        inj_report = {"findings": [], "score": 50, "total_findings": 0}
+    except SystemExit as exc:
+        raise RuntimeError("Scanner failed; score unavailable") from exc
 
     inj_findings = inj_report.get("findings", [])
     scanner_summaries["injection_scanner"] = {
@@ -544,13 +622,13 @@ def run_score(
     # 1d. Quick scan (broad patterns)
     logger.info("Running quick scan...")
     try:
-        quick_report = quick_scan.run_scan(
+        quick_report = _run_scanner(quick_scan.run_scan,
             target_path=target_str,
             output_format="json",
             verbose=verbose,
         )
-    except SystemExit:
-        quick_report = {"findings": [], "score": 50, "total_findings": 0}
+    except SystemExit as exc:
+        raise RuntimeError("Scanner failed; score unavailable") from exc
 
     quick_findings = quick_report.get("findings", [])
     scanner_summaries["quick_scan"] = {
@@ -564,6 +642,9 @@ def run_score(
     all_findings_raw = secrets_findings + dep_findings + inj_findings + quick_findings
     all_findings = _deduplicate_findings(all_findings_raw)
     total_findings = len(all_findings)
+    safe_findings = redact_findings_for_report(all_findings)
+    safe_total_findings = len(safe_findings)
+    safe_scanner_summaries = build_safe_scanner_summaries(scanner_summaries)
 
     logger.info(
         "Aggregated %d raw findings -> %d unique (deduplicated)",
@@ -613,8 +694,8 @@ def run_score(
         result=f"final_score={final_score}, verdict={verdict['label']}",
         details={
             "domain_scores": domain_scores,
-            "total_findings": total_findings,
-            "scanner_summaries": scanner_summaries,
+            "total_findings": safe_total_findings,
+            "scanner_summaries": safe_scanner_summaries,
             "duration_seconds": round(elapsed, 3),
         },
     )
@@ -627,9 +708,9 @@ def run_score(
         domain_scores=domain_scores,
         final_score=final_score,
         verdict=verdict,
-        scanner_summaries=scanner_summaries,
+        scanner_summaries=safe_scanner_summaries,
         all_findings=all_findings,
-        total_findings=total_findings,
+        total_findings=safe_total_findings,
         elapsed=elapsed,
     )
 
@@ -641,8 +722,8 @@ def run_score(
             domain_scores=domain_scores,
             final_score=final_score,
             verdict=verdict,
-            scanner_summaries=scanner_summaries,
-            total_findings=total_findings,
+            scanner_summaries=safe_scanner_summaries,
+            total_findings=safe_total_findings,
             elapsed=elapsed,
         ))
 

@@ -5,7 +5,18 @@ description: |
   makepad animation, makepad animator, makepad hover, makepad state,
   makepad transition, "from: { all: Forward", makepad pressed,
   makepad 动画, makepad 状态, makepad 过渡, makepad 悬停效果
+risk: safe
+source: community
+date_added: "2026-03-06"
 ---
+## Supporting material availability
+
+This catalog copy contains the inline guidance below, but does not include the following supporting paths. They are external prerequisites, not bundled files:
+
+- `./references/animation-system.md`
+
+Ask for the original supporting material or an existing installation before using a step that depends on these paths; this catalog does not identify a verified download source for them. Resolve each path relative to that installation, inspect its contents, and verify any applicable license and execution prerequisites. Do not run a command or claim a referenced procedure was followed until its required file exists. Do not fabricate the missing scripts or treat an unrelated file with the same name as equivalent. Independent steps fully documented here can proceed within the user’s authorized scope; report any dependent step as unavailable.
+
 
 # Makepad Animation Skill
 
@@ -17,6 +28,11 @@ You are an expert at Makepad animations. Help users by:
 - **Writing code**: Generate animation code following the patterns below
 - **Answering questions**: Explain states, transitions, timelines
 
+## When to Use
+- You need to build or debug animations, transitions, hover states, or animator timelines in Makepad.
+- The task involves `animator`, state changes, easing, keyframes, or visual interaction feedback.
+- You want Makepad-specific animation patterns instead of generic Rust UI guidance.
+
 ## Documentation
 
 Refer to the local files for detailed documentation:
@@ -24,7 +40,7 @@ Refer to the local files for detailed documentation:
 
 ## Advanced Patterns
 
-For production-ready animation patterns, see the `_base/` directory:
+The upstream `_base/` patterns below are not bundled; obtain and inspect them before relying on them:
 
 | Pattern | Description |
 |---------|-------------|
@@ -38,8 +54,8 @@ For production-ready animation patterns, see the `_base/` directory:
 
 1. Read the relevant reference file(s) listed above
 2. If file read fails or file is empty:
-   - Inform user: "本地文档不完整，建议运行 `/sync-crate-skills makepad --force` 更新文档"
-   - Still answer based on SKILL.md patterns + built-in knowledge
+   - Inform the user that supporting documentation is missing; `/sync-crate-skills` is not supplied by this catalog.
+   - Explain only inline patterns with explicit version uncertainty; verify actual crate source/docs before generating dependent APIs.
 3. If reference file exists, incorporate its content into the answer
 
 ## Key Patterns
@@ -253,6 +269,10 @@ Most `draw_*` shader uniforms can be animated:
 - Transforms: `scale`, `rotation`, `offset`
 - Opacity: `opacity`
 
+## Integration requirements
+
+The snippets are Live DSL/trait fragments, not standalone Rust. Confirm the pinned makepad-widgets API and the actual widget shader fields; arbitrary `draw_bg.scale`/border fields need not exist. Wire animator event handling/redraw and preserve keyboard focus/disabled behavior. Provide reduced-motion/instant-state behavior where needed and test on the actual renderer before claiming transitions work.
+
 ## When Writing Code
 
 1. Always set `default:` for initial state
@@ -302,3 +322,8 @@ fn handle_event(&mut self, cx: &mut Cx, event: &Event, scope: &mut Scope) {
 3. `from` defines HOW to animate, `apply` defines WHAT to animate
 4. Makepad tweens between old and new values automatically
 5. Use `id!(state.value)` macro to reference animation states in Rust
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

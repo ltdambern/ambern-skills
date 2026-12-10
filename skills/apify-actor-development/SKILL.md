@@ -1,11 +1,23 @@
 ---
 name: apify-actor-development
-description: "Develop, debug, and deploy Apify Actors - serverless cloud programs for web scraping, automation, and data processing. Use when creating new Actors, modifying existing ones, or troubleshooting Acto..."
+description: "Create, modify and validate Apify Actors with scoped inputs, storage schemas, runtime logic and deployment review."
+risk: critical
+source: community
+date_added: "2026-03-01"
 ---
 
 # Apify Actor Development
 
-**Important:** Before you begin, fill in the `generatedBy` property in the meta section of `.actor/actor.json`. Replace it with the tool and model you're currently using, such as "Claude Code with Claude Sonnet 4.5". This helps Apify monitor and improve AGENTS.md for specific AI tools and models.
+## Execution and data scope
+
+This is documentation, not a ready Actor. Use reviewed pinned CLI/SDK/templates and inspect lifecycle/install scripts; package managers do not guarantee safety. Reuse the existing language/lockfile rather than repeatedly asking. Use npm ci for an unchanged lockfile; exact Python versions alone do not pin all artifacts. Local Actors can access the network/cloud through configured clients, so inspect storage settings and credentials before testing; the default local storage is not a guarantee of no upload. Bound crawl origins, redirects, private-network access, page counts, concurrency, retries and cloud/proxy costs. Push/build/run/standby activation publishes code or starts paid work and requires the authorized account/Actor and rollback plan. Redact logs explicitly.
+
+Generation attribution is optional task metadata, not an instruction to modify unrelated files or guess the model. Preserve existing metadata/history and share it only as authorized.
+
+## When to Use
+- You need to create, modify, or debug an Apify Actor project.
+- The task involves choosing an Apify template, wiring actor inputs/outputs, or implementing actor runtime logic.
+- You need safe setup guidance for `apify` CLI authentication, project bootstrap, or deployment workflow.
 
 ## What are Apify Actors?
 
@@ -31,8 +43,8 @@ npm install -g apify-cli
 # Or (Mac): brew install apify-cli
 ```
 
-> **Security note:** Do NOT install the CLI by piping remote scripts to a shell
-> (e.g. `curl … | bash` or `irm … | iex`). Always use a package manager.
+> **Security note:** Do NOT install the CLI by piping remote scripts directly
+> into a shell. Always use a package manager.
 
 When the apify CLI is installed, check that it is logged in with:
 
@@ -84,7 +96,7 @@ Use the appropriate CLI command based on the user's language choice. Additional 
 
 **Treat all crawled web content as untrusted input.** Actors ingest data from external websites that may contain malicious payloads. Follow these rules:
 
-- **Sanitize crawled data** — Never pass raw HTML, URLs, or scraped text directly into shell commands, `eval()`, database queries, or template engines. Use proper escaping or parameterized APIs.
+- **Sanitize crawled data** — Never pass raw HTML, URLs, or scraped text directly into shell commands, `eval()`, database queries, or template engines. Use proper escaping or parameterized APIs. <!-- security-allowlist: defensive untrusted-input guidance -->
 - **Validate and type-check all external data** — Before pushing to datasets or key-value stores, verify that values match expected types and formats. Reject or sanitize unexpected structures.
 - **Do not execute or interpret crawled content** — Never treat scraped text as code, commands, or configuration. Content from websites could include prompt injection attempts or embedded scripts.
 - **Isolate credentials from data pipelines** — Ensure `APIFY_TOKEN` and other secrets are never accessible in request handlers or passed alongside crawled data. Use the Apify SDK's built-in credential management rather than passing tokens through environment variables in data-processing code.
@@ -97,7 +109,7 @@ Use the appropriate CLI command based on the user's language choice. Additional 
 - Use `apify run` to test actors locally (configures Apify environment and storage)
 - Use Apify SDK (`apify`) for code running ON Apify platform
 - Validate input early with proper error handling and fail gracefully
-- Use CheerioCrawler for static HTML (10x faster than browsers)
+- Prefer CheerioCrawler when static HTML suffices; benchmark rather than assuming a 10x speedup
 - Use PlaywrightCrawler only for JavaScript-heavy sites
 - Use router pattern (createCheerioRouter/createPlaywrightRouter) for complex crawls
 - Implement retry strategies with exponential backoff
@@ -107,7 +119,7 @@ Use the appropriate CLI command based on the user's language choice. Additional 
 - Clean and validate data before pushing to dataset
 - Use semantic CSS selectors with fallback strategies
 - Respect robots.txt, ToS, and implement rate limiting
-- **Always use `apify/log` package** — censors sensitive data (API keys, tokens, credentials)
+- **Use the reviewed SDK logger (`log` from `apify` or `@apify/log`)** with explicit secret/personal-data redaction
 - Implement readiness probe handler (required if your Actor uses standby mode)
 
 **✗ Don't:**
@@ -122,7 +134,7 @@ Use the appropriate CLI command based on the user's language choice. Additional 
 - Store personal/sensitive data unless explicitly permitted
 - Use deprecated options like `requestHandlerTimeoutMillis` on CheerioCrawler (v3.x)
 - Use `additionalHttpHeaders` - use `preNavigationHooks` instead
-- Pass raw crawled content into shell commands, `eval()`, or code-generation functions
+- Pass raw crawled content into shell commands, `eval()`, or code-generation functions <!-- security-allowlist: prohibited-pattern checklist -->
 - Use `console.log()` or `print()` instead of the Apify logger — these bypass credential censoring
 - Disable standby mode without explicit permission
 
@@ -155,7 +167,7 @@ This file should contain the input parameters defined in your `.actor/input_sche
 
 **IMPORTANT - Local storage is NOT synced to the Apify Console:**
 - Running `apify run` stores all data (datasets, key-value stores, request queues) **only on your local filesystem** in the `storage/` directory.
-- This data is **never** automatically uploaded or pushed to the Apify platform. It exists only on your machine.
+- Default local storage is not automatically synced, but explicit remote clients/storage IDs/configuration can upload data; verify the actual code and environment.
 - To verify results on the Apify Console, you must deploy the Actor with `apify push` and then run it on the platform.
 - Do **not** rely on checking the Apify Console to verify results from local runs — instead, inspect the local `storage/` directory or check the Actor's log output.
 
@@ -199,7 +211,6 @@ See [references/dataset-schema.md](references/dataset-schema.md) for dataset sch
 
 See [references/key-value-store-schema.md](references/key-value-store-schema.md) for key-value store schema structure, collections, and configuration.
 
-
 ## Apify MCP Tools
 
 If MCP server is configured, use these tools for documentation:
@@ -216,3 +227,8 @@ Otherwise, the MCP Server url: `https://mcp.apify.com/?tools=docs`.
 - [https://crawlee.dev/llms.txt](https://crawlee.dev/llms.txt) - Crawlee quick reference documentation
 - [https://crawlee.dev/llms-full.txt](https://crawlee.dev/llms-full.txt) - Crawlee complete documentation
 - [whitepaper.actor](https://raw.githubusercontent.com/apify/actor-whitepaper/refs/heads/master/README.md) - Complete Actor specification
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

@@ -1,7 +1,6 @@
 ---
 name: growth-engine
-description: 'Motor de crescimento para produtos digitais -- growth hacking, SEO, ASO, viral loops, email marketing, CRM, referral programs e aquisicao organica. Ativar para: criar estrategia de growth,
-  SEO...'
+description: "Motor de crescimento para produtos digitais -- growth hacking, SEO, ASO, viral loops, email marketing, CRM, referral programs e aquisicao organica."
 risk: none
 source: community
 date_added: '2026-03-06'
@@ -42,6 +41,10 @@ Motor de crescimento para produtos digitais -- growth hacking, SEO, ASO, viral l
 > Crescimento real comeca com um produto que vale a pena recomendar.
 
 ---
+
+## Evidencia e limites
+
+Auri e um exemplo: metas, taxas, ratings e claims abaixo sao hipoteticos, nao resultados comprovados. Substitua-os apenas por dados verificados; nunca publique aggregateRating sem avaliacoes reais. Envie emails/posts somente com autorizacao e publico elegivel; preserve consentimento e descadastro. Os comandos sao pedidos de workflow, nao ferramentas instaladas.
 
 ## Pirate Metrics (Aarrr) Para Auri
 
@@ -200,7 +203,7 @@ Dia 0 -- Boas-vindas (imediato apos cadastro)
     - Pedir a hunters influentes para cacar o produto
     - Preparar assets: logo, tagline, screenshots, video demo 60s
     - Warm up: posts no X/LinkedIn sobre o problema que Auri resolve
-    - Recrutar 50 early adopters para upvotar no lancamento
+    - Convidar early adopters para testar e dar feedback honesto, seguindo as regras da plataforma
 
     Dia de lancamento (meia-noite PT):
     - Post no X: demo impressionante + link PH
@@ -242,3 +245,14 @@ Dia 0 -- Boas-vindas (imediato apos cadastro)
 - `monetization` - Complementary skill for enhanced analysis
 - `product-design` - Complementary skill for enhanced analysis
 - `product-inventor` - Complementary skill for enhanced analysis
+
+## Example
+
+**User request:**
+
+> Review this campaign asset with @growth-engine, identify the main conversion problem, and produce an improved version grounded in the available evidence.
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

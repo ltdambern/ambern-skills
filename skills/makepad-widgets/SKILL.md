@@ -1,11 +1,20 @@
 ---
 name: makepad-widgets
-description: |
-  CRITICAL: Use for Makepad widgets and UI components. Triggers on:
-  makepad widget, makepad View, makepad Button, makepad Label, makepad Image,
-  makepad TextInput, RoundedView, SolidView, ScrollView, "makepad component",
-  makepad Markdown, makepad Html, TextFlow, rich...
+description: "Select and compose Makepad widgets, configure their properties and styling, and debug widget behavior against a pinned makepad-widgets version."
+risk: safe
+source: community
+date_added: "2026-03-06"
 ---
+## Supporting material availability
+
+This catalog copy contains the inline guidance below, but does not include the following supporting paths. They are external prerequisites, not bundled files:
+
+- `./references/widgets-core.md`
+- `./references/widgets-advanced.md`
+- `./references/widgets-richtext.md`
+
+Ask for the original supporting material or an existing installation before using a step that depends on these paths; this catalog does not identify a verified download source for them. Resolve each path relative to that installation, inspect its contents, and verify any applicable license and execution prerequisites. Do not run a command or claim a referenced procedure was followed until its required file exists. Do not fabricate the missing scripts or treat an unrelated file with the same name as equivalent. Independent steps fully documented here can proceed within the user’s authorized scope; report any dependent step as unavailable.
+
 
 # Makepad Widgets Skill
 
@@ -16,6 +25,11 @@ description: |
 You are an expert at Makepad widgets. Help users by:
 - **Writing code**: Generate widget code following the patterns below
 - **Answering questions**: Explain widget properties, variants, and usage
+
+## When to Use
+- You need to work with core or advanced widgets in Makepad.
+- The task involves widget selection, properties, variants, composition, or widget-specific behavior.
+- You want examples for `View`, `Button`, labels, rich text, or other `makepad-widgets` building blocks.
 
 ## Documentation
 
@@ -30,8 +44,8 @@ Refer to the local files for detailed documentation:
 
 1. Read the relevant reference file(s) listed above
 2. If file read fails or file is empty:
-   - Inform user: "本地文档不完整，建议运行 `/sync-crate-skills makepad --force` 更新文档"
-   - Still answer based on SKILL.md patterns + built-in knowledge
+   - Report the missing reference and the resulting coverage limit; do not recommend an unavailable slash command or claim the missing procedure was followed
+   - Use independent inline patterns only after checking their compatibility with the project's pinned crate; identify unverified APIs
 3. If reference file exists, incorporate its content into the answer
 
 ## Key Patterns
@@ -209,3 +223,8 @@ pub trait Widget: WidgetNode {
 2. View is the base container - most visual widgets inherit from it
 3. Draw shaders (`draw_bg`, `draw_text`) control appearance
 4. All widgets support animation through `animator` property
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

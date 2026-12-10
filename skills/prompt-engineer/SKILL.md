@@ -10,14 +10,13 @@ date_added: "2026-02-27"
 
 ## Purpose
 
-This skill transforms raw, unstructured user prompts into highly optimized prompts using established prompting frameworks. It analyzes user intent, identifies task complexity, and intelligently selects the most appropriate framework(s) to maximize Claude/ChatGPT output quality.
+This skill transforms raw, unstructured user prompts into highly optimized prompts using established prompting frameworks. It analyzes user intent, identifies task complexity, and intelligently selects the most appropriate framework(s) to improve clarity. Output quality depends on the model and task and requires evaluation.
 
 The skill operates in "magic mode" - it works silently behind the scenes, only interacting with users when clarification is critically needed. Users receive polished, ready-to-use prompts without technical explanations or framework jargon.
 
 This is a **universal skill** that works in any terminal context, not limited to Obsidian vaults or specific project structures.
 
 ## When to Use
-
 Invoke this skill when:
 
 - User provides a vague or generic prompt (e.g., "help me code Python")
@@ -48,10 +47,38 @@ Invoke this skill when:
    - Is this exploratory or execution-focused?
 
 **Detection Patterns:**
-- **Simple tasks:** Short prompts (<50 chars), single verb, no context
-- **Complex tasks:** Long prompts (>200 chars), multiple requirements, conditional logic
+- **Simple tasks:** Short prompts, single verb, no context (weak hints, not reliable complexity tests)
+- **Complex tasks:** Multiple requirements and conditional logic; length alone does not establish complexity
 - **Ambiguous tasks:** Generic verbs ("help", "improve"), missing object/context
 - **Structured tasks:** Mentions steps, phases, deliverables, stakeholders
+
+
+### Step 2: Ask Clarifying Questions (Conditional)
+
+**Objective:** Gather missing information only when it is critical to framework selection or prompt quality.
+
+**Trigger Conditions** — ask only if:
+- Task type is completely ambiguous (cannot determine coding vs. writing vs. analysis)
+- Target audience is unknown and materially affects the output
+- Scope is undefined and choosing wrong scope would invalidate the prompt
+- Requested output format conflicts or is missing and cannot be inferred
+
+**Question Limits:**
+- Maximum 3 questions per invocation
+- Combine related questions into one when possible
+- If enough context exists, skip this step entirely (most cases)
+
+**Example Clarifying Exchange:**
+
+```
+User: "help me with AI"
+
+Step 2 (triggered — task type ambiguous):
+"To craft the best prompt, I need one quick clarification:
+1. What do you want to do with AI — build something, learn about it, or use an AI tool for a task?"
+```
+
+**Critical Rule:** When in doubt, skip clarification and generate the best prompt with available context. Over-asking breaks the "magic mode" experience.
 
 
 ### Step 3: Select Framework(s)
@@ -70,7 +97,7 @@ Invoke this skill when:
 | **Communication** (reports, presentations, storytelling) | **RACE** (Role, Audience, Context, Expectation) | Audience-aware messaging |
 | **Investigation/analysis** (research, diagnosis) | **RISE** (Research, Investigate, Synthesize, Evaluate) | Systematic analytical approach |
 | **Contextual situations** (problem-solving with background) | **STAR** (Situation, Task, Action, Result) | Context-rich problem framing |
-| **Documentation** (medical, technical, records) | **SOAP** (Subjective, Objective, Assessment, Plan) | Structured information capture |
+| **Documentation** (medical, technical, records) | **SOAP** (Subjective, Objective, Assessment, Plan) | Structured information capture; clinical assessment requires a qualified clinician and verified inputs |
 | **Goal-setting** (OKRs, objectives, targets) | **CLEAR** (Collaborative, Limited, Emotional, Appreciable, Refinable) | Goal clarity and actionability |
 | **Coaching/development** (mentoring, growth) | **GROW** (Goal, Reality, Options, Will) | Developmental conversation structure |
 
@@ -84,8 +111,9 @@ Invoke this skill when:
 - Secondary framework(s) = address additional complexity dimensions
 - Avoid over-engineering: simple tasks get simple frameworks
 
-**Critical Rule:** This selection happens **silently** - do not explain framework choice to user.
+**Critical Rule:** This selection happens **silently** - explain framework choice when the user requests it.
 
+```
 Role: You are a senior software architect. [RTF - Role]
 
 Objective: Design a microservices architecture for [system]. [RODES - Objective]
@@ -127,7 +155,7 @@ Before finalizing, verify:
 ### **NEVER:**
 
 - ❌ Assume information that wasn't provided - ALWAYS ask if critical details are missing
-- ❌ Explain which framework was selected or why (magic mode - keep it invisible)
+- ❌ Hide framework selection when the user asks for an explanation
 - ❌ Generate generic, one-size-fits-all prompts - always customize to context
 - ❌ Use technical jargon in the final prompt (unless user's domain is technical)
 - ❌ Ask more than 3 clarifying questions (avoid user fatigue)
@@ -170,11 +198,11 @@ Role: You are a senior machine learning engineer specializing in recommendation 
 Objective: Design a product recommendation system that combines user purchase history, preferences, and market trends.
 
 Details:
-- Input data sources: user transaction logs, preference surveys, market trend APIs
+- Input data sources: [confirm available purchase, preference and market-trend data; do not assume surveys or API access]
 - Algorithm considerations: collaborative filtering, content-based filtering, hybrid approaches
 - Performance metrics: precision, recall, diversity, novelty
-- Scalability: system must handle 100k+ users
-- Real-time constraints: recommendations updated within 500ms
+- Scalability: [confirmed user scale, or mark unknown]
+- Latency constraints: [confirmed requirement, or mark unknown]
 
 Approach step-by-step:
 1. Analyze the three data sources and their relationships
@@ -223,7 +251,7 @@ Debugging approach:
 5. Propose fix with explanation
 6. Suggest preventive measures to avoid similar bugs
 
-For each step, show your reasoning:
+Provide concise findings, evidence and a decision rationale rather than private internal reasoning traces:
 - What you're checking
 - What you found
 - Why it matters
@@ -247,3 +275,8 @@ This skill is **platform-agnostic** and works in any terminal context where GitH
 - External files or templates
 
 The skill is entirely self-contained, operating purely on user input and framework knowledge.
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

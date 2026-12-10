@@ -11,7 +11,6 @@ date_added: "2026-02-27"
 A precision skill for agents to find, analyze, and strategize for high-impact Open Source contributions. This skill helps you become a top-tier contributor by identifying the most "mergeable" and influential issues in trending repositories.
 
 ## When to Use
-
 - Use when the user asks to find open source issues to work on.
 - Use when searching for "help wanted" or "good first issue" tasks in specific domains like AI or Web3.
 - Use to generate a "Contribution Dossier" with ready-to-execute strategies for trending projects.
@@ -28,7 +27,7 @@ Ask your agent:
 When hunting for contributions, the agent follows this multi-stage protocol:
 
 ### Phase 1: Repository Discovery
-Use `web_search` or `gh api` to find trending repositories.
+Use available web search or `gh api` to discover candidates. The bundled helper finds recently pushed high-star repositories sorted by stars; this is not GitHub Trending or evidence of recent star growth. It lists issues only, not root-cause/mergeability analysis.
 Focus on:
 - Stars > 1000
 - Recent activity (pushed within 24 hours)

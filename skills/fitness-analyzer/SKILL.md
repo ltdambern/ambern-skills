@@ -2,11 +2,19 @@
 name: fitness-analyzer
 description: 分析运动数据、识别运动模式、评估健身进展，并提供个性化训练建议。支持与慢性病数据的关联分析。
 allowed-tools: Read, Grep, Glob, Write
+risk: critical
+source: community
+date_added: "2026-03-06"
 ---
 
 # 运动分析器技能
 
 分析运动数据，识别运动模式，评估健身进展，并提供个性化训练建议。
+
+## When to Use
+- 需要分析运动记录、训练强度、运动习惯或健身进展时使用。
+- 任务涉及跑步、力量训练、耐力或柔韧性等维度的趋势与改进建议。
+- 需要把运动数据与其他健康模块做关联分析时使用。
 
 ## 功能
 
@@ -69,7 +77,7 @@ allowed-tools: Read, Grep, Glob, Write
 - 相关系数（-1到1）
 - 相关性强度（弱/中/强）
 - 统计显著性
-- 因果关系推断
+- 相关性解释（不能据此推断因果关系）
 - 实践建议
 
 ### 5. 个性化建议生成
@@ -87,6 +95,10 @@ allowed-tools: Read, Grep, Glob, Write
 - 用户运动历史数据
 - 用户健康状况
 - 用户健身目标
+
+## 数据与解释边界
+
+下列数字、p 值、目标和训练建议均为虚构报告格式，不能直接应用于用户。所列数据路径和 /fitness 命令未随本技能提供。先取得健康数据处理许可，确认记录来源、日期、单位、缺失值与样本量；不得上传或共享未经授权的健康信息。配对时间点、重复测量与自相关影响相关检验；常量序列不能计算 Pearson r，零基线不能计算百分比。MET 是粗略能耗估计，不是实测值。增加距离或降低心率并不能单独证明心肺改善。阈值不能排除危险；出现胸痛、晕厥或严重呼吸困难应停止运动并寻求紧急帮助。慢性病、用药、妊娠或症状相关的运动强度调整交由临床人员，不从这些示例自动开具处方。
 
 ## 输出格式
 
@@ -178,13 +190,13 @@ allowed-tools: Read, Grep, Glob, Write
 ### 相关系数
 - 变量：每周运动时长 ↔ 收缩压
 - 相关系数：r = -0.68
-- 相关性强度：**强负相关**
+- 相关性强度：**中等负相关**（按下文阈值）
 - 统计显著性：p < 0.01 **高度显著**
 
 ### 解读
 运动时长与收缩压呈强负相关，意味着：
 - 运动越多，血压越低
-- 每增加30分钟运动，收缩压平均下降3-5 mmHg
+- r 值不提供每30分钟的血压变化量；没有回归模型、单位和置信区间时不报告这种效应
 
 ### 实践建议
 1. ✅ 继续保持规律运动，每周5-7天
@@ -194,7 +206,7 @@ allowed-tools: Read, Grep, Glob, Write
 
 ### 医学参考
 - AHA声明：规律有氧运动可降低收缩压5-7 mmHg
-- 您的运动效果：降低约10 mmHg，效果显著！
+- 示例数据不是用户的实际结果，不能归因于运动或宣称治疗效果。
 ```
 
 ### 进步追踪报告
@@ -429,3 +441,8 @@ r = Σ[(xi - x̄)(yi - ȳ)] / √[Σ(xi - x̄)² × Σ(yi - ȳ)²]
 **技能版本**: v1.0
 **最后更新**: 2026-01-02
 **维护者**: WellAlly Tech
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

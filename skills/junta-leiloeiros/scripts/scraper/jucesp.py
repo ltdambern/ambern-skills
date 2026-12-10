@@ -52,7 +52,7 @@ from typing import List, Optional
 import httpx
 from bs4 import BeautifulSoup
 
-from .base_scraper import AbstractJuntaScraper, Leiloeiro
+from .base_scraper import AbstractJuntaScraper, Leiloeiro, should_verify_tls
 
 
 class JucespScraper(AbstractJuntaScraper):
@@ -114,9 +114,10 @@ class JucespScraper(AbstractJuntaScraper):
 
         async with httpx.AsyncClient(
             headers=self.HEADERS,
-            verify=False,
+            verify=should_verify_tls(),
             http2=False,          # servidor rejeita HTTP/2
-            follow_redirects=True,
+            follow_redirects=False,
+                event_hooks=self.request_hooks(),
             timeout=120.0,        # resposta do POST é ~2.3 MB
         ) as client:
             # 1. GET — obtém CSRF token e cookie de sessão

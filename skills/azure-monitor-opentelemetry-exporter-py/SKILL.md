@@ -1,7 +1,7 @@
 ---
 name: azure-monitor-opentelemetry-exporter-py
 description: Azure Monitor OpenTelemetry Exporter for Python. Use for low-level OpenTelemetry export to Application Insights.
-risk: unknown
+risk: critical
 source: community
 date_added: '2026-02-27'
 ---
@@ -19,16 +19,19 @@ pip install azure-monitor-opentelemetry-exporter
 ## Environment Variables
 
 ```bash
-APPLICATIONINSIGHTS_CONNECTION_STRING=InstrumentationKey=xxx;IngestionEndpoint=https://xxx.in.applicationinsights.azure.com/
+export APPLICATIONINSIGHTS_CONNECTION_STRING='InstrumentationKey=xxx;IngestionEndpoint=https://xxx.in.applicationinsights.azure.com/'
 ```
 
 ## When to Use
-
 | Scenario | Use |
 |----------|-----|
 | Quick setup, auto-instrumentation | `azure-monitor-opentelemetry` (distro) |
 | Custom OpenTelemetry pipeline | `azure-monitor-opentelemetry-exporter` (this) |
 | Fine-grained control over telemetry | `azure-monitor-opentelemetry-exporter` (this) |
+
+## Export and privacy boundary
+
+Telemetry leaves the application for Azure and may also persist locally in offline storage. Review fields, endpoints, credentials, retention and cost; redact secrets and personal data before export. Reuse an existing provider instead of repeatedly resetting global providers, and flush/shut down providers during process termination. The independent snippets below are alternatives, not a single combined initialization script.
 
 ## Trace Exporter
 
@@ -162,7 +165,7 @@ exporter = AzureMonitorTraceExporter(
 ```python
 exporter = AzureMonitorTraceExporter(
     connection_string="...",
-    disable_offline_storage=True  # No retry on failure
+    disable_offline_storage=True  # Disable disk persistence; transport retry behavior is separate
 )
 ```
 
@@ -205,3 +208,8 @@ exporter = AzureMonitorTraceExporter(
 4. **Use AAD authentication** instead of instrumentation keys
 5. **Set export intervals** appropriate for your workload
 6. **Use the distro** (`azure-monitor-opentelemetry`) unless you need custom pipelines
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

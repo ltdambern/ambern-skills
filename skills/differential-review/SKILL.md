@@ -1,15 +1,19 @@
 ---
 name: differential-review
-description: >
-  Performs security-focused differential review of code changes (PRs, commits, diffs).
-  Adapts analysis depth to codebase size, uses git history for context, calculates
-  blast radius, checks test coverage, and generates comprehensive markdown reports.
-  Automatically...
+description: "Security-focused code review for PRs, commits, and diffs."
+risk: critical
+source: community
+date_added: "2026-03-06"
 ---
 
 # Differential Security Review
 
 Security-focused code review for PRs, commits, and diffs.
+
+## When to Use
+- You need a security-focused review of a PR, commit range, or diff rather than a general code review.
+- The changes touch auth, crypto, external calls, value transfer, permissions, or other high-risk logic.
+- You need findings backed by code evidence, attack scenarios, and an explicit report artifact.
 
 ## Core Principles
 
@@ -64,6 +68,10 @@ Phase 3: Blast Radius → Phase 4: Deep Context → Phase 5: Adversarial → Pha
 ```
 
 ---
+
+## Supporting material availability
+
+Only SKILL.md is bundled. methodology.md, adversarial.md, reporting.md and patterns.md are unavailable here; obtain inspected upstream material or use the inline quick reference and explicitly report limited depth. Classify by actual data flow: UI/logging/docs can contain XSS, sensitive disclosure or unsafe instructions and are not automatically low risk.
 
 ## Decision Tree
 
@@ -159,7 +167,7 @@ Time: ~6-8 hours
 ## When NOT to Use This Skill
 
 - **Greenfield code** (no baseline to compare)
-- **Documentation-only changes** (no security impact)
+- **Documentation-only changes with no security-relevant guidance**
 - **Formatting/linting** (cosmetic changes)
 - **User explicitly requests quick summary only** (they accept risk)
 
@@ -212,3 +220,8 @@ These patterns require adversarial analysis even in quick triage.
 **For first-time users:** Start with methodology.md to understand the complete workflow.
 
 **For experienced users:** Use this page's Quick Reference and Decision Tree to navigate directly to needed content.
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

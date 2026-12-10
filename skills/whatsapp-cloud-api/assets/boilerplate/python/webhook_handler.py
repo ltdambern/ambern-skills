@@ -3,10 +3,14 @@
 import hashlib
 import hmac
 import os
+import re
 from functools import wraps
 from typing import Any
 
-from flask import Request, abort, request
+from flask import Response, abort, request
+
+
+_SAFE_CHALLENGE_RE = re.compile(r"^[A-Za-z0-9._-]{1,200}$")
 
 
 def validate_hmac_signature(app_secret: str | None = None):
@@ -18,12 +22,14 @@ def validate_hmac_signature(app_secret: str | None = None):
     Usa hmac.compare_digest para comparacao constant-time (previne timing attacks).
     """
     secret = app_secret or os.environ["APP_SECRET"]
+    if not secret or secret.startswith("your_"):
+        raise ValueError("Missing or placeholder APP_SECRET")
 
     def decorator(f):
         @wraps(f)
         def decorated_function(*args, **kwargs):
             signature = request.headers.get("X-Hub-Signature-256", "")
-            if not signature:
+            if not re.fullmatch(r"sha256=[a-f0-9]{64}", signature):
                 abort(401, "Missing signature header")
 
             raw_body = request.get_data()
@@ -52,10 +58,13 @@ def verify_webhook(verify_token: str | None = None):
     req_token = request.args.get("hub.verify_token")
     challenge = request.args.get("hub.challenge")
 
-    if mode == "subscribe" and req_token == token:
-        return challenge, 200
-    else:
+    if mode != "subscribe" or req_token != token:
         abort(403, "Verification failed")
+
+    if not challenge or not _SAFE_CHALLENGE_RE.fullmatch(challenge):
+        abort(400, "Invalid challenge")
+
+    return Response(challenge, status=200, mimetype="text/plain")
 
 
 def parse_webhook_payload(data: dict[str, Any]) -> dict[str, list]:

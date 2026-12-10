@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Zap, TrendingUp, Users, Search, Package, DollarSign, Compass } from 'lucide-react';
+import { Lightning as Zap, TrendUp as TrendingUp, Users, MagnifyingGlass as Search, Package, CurrencyDollar as DollarSign, Compass } from '@phosphor-icons/react';
 
 interface Skill {
   id: string;

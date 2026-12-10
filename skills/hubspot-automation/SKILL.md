@@ -1,7 +1,7 @@
 ---
 name: hubspot-automation
 description: "Automate HubSpot CRM operations (contacts, companies, deals, tickets, properties) via Rube MCP using Composio integration."
-risk: unknown
+risk: critical
 source: community
 date_added: "2026-02-27"
 ---
@@ -18,13 +18,16 @@ Automate HubSpot CRM workflows including contact/company management, deal pipeli
 
 ## Setup
 
-**Get Rube MCP**: Add `https://rube.app/mcp` as an MCP server in your client configuration. No API keys needed — just add the endpoint and it works.
-
+**Get Rube MCP**: Add `https://rube.app/mcp` as an MCP server in your client configuration. The target HubSpot account must still complete the returned authentication flow and grant the required scopes.
 
 1. Verify Rube MCP is available by confirming `RUBE_SEARCH_TOOLS` responds
 2. Call `RUBE_MANAGE_CONNECTIONS` with toolkit `hubspot`
 3. If connection is not ACTIVE, follow the returned auth link to complete HubSpot OAuth
 4. Confirm connection status shows ACTIVE before running any workflows
+
+## Account, schema and write scope
+
+Resolve the exact account and discover current schemas before using these historical slug/parameter examples. Search-before-create reduces duplicates but is not a concurrency-safe uniqueness guarantee: use supported unique IDs/upsert semantics and reconcile uncertain writes before retrying. Restrict returned contact fields, redact personal data from logs, preview batch size/targets and preserve partial-failure results. CRM creation, assignment, property-schema changes and outreach require the corresponding user authority; a read request does not grant those writes.
 
 ## Core Workflows
 
@@ -180,3 +183,14 @@ Automate HubSpot CRM workflows including contact/company management, deal pipeli
 
 ## When to Use
 This skill is applicable to execute the workflow or actions described in the overview.
+
+## Example
+
+**User request:**
+
+> Automate HubSpot CRM operations (contacts, companies, deals, tickets, properties) via Rube MCP using Composio integration.
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

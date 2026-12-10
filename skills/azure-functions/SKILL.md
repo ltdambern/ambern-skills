@@ -1,47 +1,33 @@
 ---
 name: azure-functions
-description: "Expert patterns for Azure Functions development including isolated worker model, Durable Functions orchestration, cold start optimization, and production patterns. Covers .NET, Python, and Node.js ..."
-risk: unknown
-source: "vibeship-spawner-skills (Apache 2.0)"
-date_added: "2026-02-27"
+description: Expert patterns for Azure Functions development including isolated
+  worker model, Durable Functions orchestration, cold start optimization, and
+  production patterns. Covers .NET, Python, and Node.js programming models.
+risk: critical
+source: vibeship-spawner-skills (Apache 2.0)
+date_added: 2026-02-27
 ---
 
 # Azure Functions
 
-## Patterns
+Expert patterns for Azure Functions development including isolated worker model,
+Durable Functions orchestration, cold start optimization, and production patterns.
+Covers .NET, Python, and Node.js programming models.
 
-### Isolated Worker Model (.NET)
+Modified: output-binding and operational semantics review. Cloud provisioning/deployment and billable tests require the intended account, budget and authorization. Function keys are shared secrets, not per-user/tenant authorization; protect status/control URLs and do not log keys or payloads. Durable orchestrators must be deterministic, with I/O in activities.
 
-Modern .NET execution model with process isolation
+## Detailed Guide
 
-### Node.js v4 Programming Model
-
-Modern code-centric approach for TypeScript/JavaScript
-
-### Python v2 Programming Model
-
-Decorator-based approach for Python functions
-
-## Anti-Patterns
-
-### ❌ Blocking Async Calls
-
-### ❌ New HttpClient Per Request
-
-### ❌ In-Process Model for New Projects
-
-## ⚠️ Sharp Edges
-
-| Issue | Severity | Solution |
-|-------|----------|----------|
-| Issue | high | ## Use async pattern with Durable Functions |
-| Issue | high | ## Use IHttpClientFactory (Recommended) |
-| Issue | high | ## Always use async/await |
-| Issue | medium | ## Configure maximum timeout (Consumption) |
-| Issue | high | ## Use isolated worker for new projects |
-| Issue | medium | ## Configure Application Insights properly |
-| Issue | medium | ## Check extension bundle (most common) |
-| Issue | medium | ## Add warmup trigger to initialize your code |
+Read [the detailed guide](references/detailed-guide.md) before executing this skill. It retains the complete procedure and reference material. Treat its safety, prerequisites, and validation requirements as mandatory. For focused work, load the relevant sections; for end-to-end work, read the guide completely.
 
 ## When to Use
-This skill is applicable to execute the workflow or actions described in the overview.
+- User mentions or implies: azure function
+- User mentions or implies: azure functions
+- User mentions or implies: durable functions
+- User mentions or implies: azure serverless
+- User mentions or implies: function app
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

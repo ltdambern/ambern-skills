@@ -1,7 +1,7 @@
 ---
 name: zoom-automation
 description: "Automate Zoom meeting creation, management, recordings, webinars, and participant tracking via Rube MCP (Composio). Always search tools first for current schemas."
-risk: unknown
+risk: critical
 source: community
 date_added: "2026-02-27"
 ---
@@ -19,8 +19,7 @@ Automate Zoom operations including meeting scheduling, webinar management, cloud
 
 ## Setup
 
-**Get Rube MCP**: Add `https://rube.app/mcp` as an MCP server in your client configuration. No API keys needed — just add the endpoint and it works.
-
+**Get Rube MCP**: Add `https://rube.app/mcp` as an MCP server in your client configuration. Account OAuth, approved scopes and an active connection are still required; adding a server does not grant Zoom access. Change host configuration only when authorized.
 
 1. Verify Rube MCP is available by confirming `RUBE_SEARCH_TOOLS` responds
 2. Call `RUBE_MANAGE_CONNECTIONS` with toolkit `zoom`
@@ -28,6 +27,8 @@ Automate Zoom operations including meeting scheduling, webinar management, cloud
 4. Confirm connection status shows ACTIVE before running any workflows
 
 ## Core Workflows
+
+Confirm user/account, meeting occurrence, timezone, recipients and recording consent before writes. Listing meetings does not authorize invites, registration, auto-recording or deletion. Treat host `start_url`, recording download tokens and signed URLs as credentials; do not publish them or forward authorization across unvalidated redirects. Retrieve only approved recordings into a restricted destination. Inspect state after uncertain writes before retrying; current schemas, quotas and plan entitlements supersede static examples.
 
 ### 1. Create and Schedule Meetings
 
@@ -219,3 +220,14 @@ Most Zoom list endpoints use token-based pagination:
 
 ## When to Use
 This skill is applicable to execute the workflow or actions described in the overview.
+
+## Example
+
+**User request:**
+
+> Automate Zoom meeting creation, management, recordings, webinars, and participant tracking via Rube MCP (Composio).
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

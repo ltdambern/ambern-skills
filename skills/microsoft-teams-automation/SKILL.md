@@ -1,7 +1,7 @@
 ---
 name: microsoft-teams-automation
 description: "Automate Microsoft Teams tasks via Rube MCP (Composio): send messages, manage channels, create meetings, handle chats, and search messages. Always search tools first for current schemas."
-risk: unknown
+risk: critical
 source: community
 date_added: "2026-02-27"
 ---
@@ -25,6 +25,10 @@ Automate Microsoft Teams operations through Composio's Microsoft Teams toolkit v
 2. Call `RUBE_MANAGE_CONNECTIONS` with toolkit `microsoft_teams`
 3. If connection is not ACTIVE, follow the returned auth link to complete Microsoft OAuth
 4. Confirm connection status shows ACTIVE before running any workflows
+
+## Communication and access scope
+
+Verify the tenant, team/chat/channel IDs and recipients before a write; display names can be ambiguous. Sending messages, creating meetings/chats and adding members require explicit user authorization for those effects. A read/search request does not authorize contacting participants or broadening access. Protect private content and join URLs, follow Retry-After, and inspect returned message/operation IDs after uncertain writes instead of resending. Use live discovered schemas; this static slug/parameter list is not installation or permission evidence.
 
 ## Core Workflows
 
@@ -213,3 +217,8 @@ Automate Microsoft Teams operations through Composio's Microsoft Teams toolkit v
 
 ## When to Use
 This skill is applicable to execute the workflow or actions described in the overview.
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

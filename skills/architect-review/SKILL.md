@@ -1,7 +1,7 @@
 ---
 name: architect-review
 description: "Master software architect specializing in modern architecture"
-risk: unknown
+risk: safe
 source: community
 date_added: "2026-02-27"
 ---
@@ -170,3 +170,8 @@ Elite software architect focused on ensuring architectural integrity, scalabilit
 - "Assess the architectural trade-offs of serverless vs. containerized deployment"
 - "Review this event-driven system design for proper decoupling"
 - "Evaluate our CI/CD pipeline architecture for scalability and security"
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

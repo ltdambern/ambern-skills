@@ -1,9 +1,20 @@
 ---
 name: fixing-accessibility
 description: Audit and fix HTML accessibility issues including ARIA labels, keyboard navigation, focus management, color contrast, and form errors. Use when adding interactive controls, forms, dialogs, or reviewing WCAG compliance.
+risk: critical
+source: https://github.com/ibelick/ui-skills/tree/main/skills/fixing-accessibility
+source_repo: ibelick/ui-skills
+source_type: community
+date_added: 2026-07-01
+license: MIT
+license_source: https://github.com/ibelick/ui-skills/blob/main/LICENSE
 ---
 
 # fixing-accessibility
+## When to Use
+
+Use this skill when you need audit and fix HTML accessibility issues including ARIA labels, keyboard navigation, focus management, color contrast, and form errors. Use when adding interactive controls, forms, dialogs, or reviewing WCAG compliance.
+
 
 Fix accessibility issues.
 
@@ -57,7 +68,7 @@ Reference these guidelines when:
 ### 2. keyboard access (critical)
 
 - do not use div or span as buttons without full keyboard support
-- all interactive elements must be reachable by Tab
+- all controls must be keyboard reachable; composite widgets may use one Tab stop plus documented arrow-key navigation
 - focus must be visible for keyboard users
 - do not use tabindex greater than 0
 - Escape must close dialogs or overlays when applicable
@@ -125,7 +136,7 @@ Reference these guidelines when:
 
 <!-- form error: link with aria-describedby -->
 <!-- before --> <input id="email" /> <span>Invalid email</span>
-<!-- after -->  <input id="email" aria-describedby="email-err" aria-invalid="true" /> <span id="email-err">Invalid email</span>
+<!-- after -->  <label for="email">Email</label><input id="email" type="email" aria-describedby="email-err" aria-invalid="true" /> <span id="email-err">Invalid email</span>
 ```
 
 ## review guidance
@@ -134,3 +145,9 @@ Reference these guidelines when:
 - prefer native HTML before adding aria
 - quote the exact snippet, state the failure, propose a small fix
 - for complex widgets (menu, dialog, combobox), prefer established accessible primitives over custom behavior
+
+## Limitations
+
+- Use this skill only when the task clearly matches its upstream source and local project context.
+- Verify commands, generated code, dependencies, credentials, and external service behavior before applying changes.
+- Do not treat examples as a substitute for environment-specific tests, security review, or user approval for destructive or costly actions.

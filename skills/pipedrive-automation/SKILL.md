@@ -1,7 +1,7 @@
 ---
 name: pipedrive-automation
 description: "Automate Pipedrive CRM operations including deals, contacts, organizations, activities, notes, and pipeline management via Rube MCP (Composio). Always search tools first for current schemas."
-risk: unknown
+risk: critical
 source: community
 date_added: "2026-02-27"
 ---
@@ -18,13 +18,14 @@ Automate Pipedrive CRM workflows including deal management, contact and organiza
 
 ## Setup
 
-**Get Rube MCP**: Add `https://rube.app/mcp` as an MCP server in your client configuration. No API keys needed — just add the endpoint and it works.
-
+Use an existing approved Rube connection; adding an endpoint alone does not authenticate Pipedrive. Use the supported host setup/authentication flow only within requested scope.
 
 1. Verify Rube MCP is available by confirming `RUBE_SEARCH_TOOLS` responds
 2. Call `RUBE_MANAGE_CONNECTIONS` with toolkit `pipedrive`
 3. If connection is not ACTIVE, follow the returned auth link to complete Pipedrive OAuth
 4. Confirm connection status shows ACTIVE before running any workflows
+
+Historical tools, field types and pagination defaults below require current schema discovery. Verify the actual account, entity, visibility, currency and timezone before requested mutations; do not create contacts merely because an ambiguous name search returned no match. Limit retrieved personal data and notes, and reconcile unknown write outcomes before retrying.
 
 ## Core Workflows
 
@@ -166,7 +167,7 @@ Always resolve display names to numeric IDs before operations:
 - **Stage name -> stage_id**: `PIPEDRIVE_GET_ALL_STAGES` with `pipeline_id` then match by name
 
 ### Pagination
-Most list endpoints use offset-based pagination:
+Pagination depends on API/tool version; follow the discovered cursor or offset contract. Historical offset-based examples:
 - Use `start` (offset) and `limit` (page size) parameters
 - Check `additional_data.pagination.more_items_in_collection` to know if more pages exist
 - Use `additional_data.pagination.next_start` as the `start` value for the next page
@@ -226,3 +227,14 @@ Most list endpoints use offset-based pagination:
 
 ## When to Use
 This skill is applicable to execute the workflow or actions described in the overview.
+
+## Example
+
+**User request:**
+
+> Automate Pipedrive CRM operations including deals, contacts, organizations, activities, notes, and pipeline management via Rube MCP (Composio).
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

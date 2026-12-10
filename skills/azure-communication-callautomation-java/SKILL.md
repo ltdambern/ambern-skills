@@ -1,7 +1,7 @@
 ---
 name: azure-communication-callautomation-java
-description: "Build call automation workflows with Azure Communication Services Call Automation Java SDK. Use when implementing IVR systems, call routing, call recording, DTMF recognition, text-to-speech, or AI-..."
-risk: unknown
+description: "Build server-side call automation workflows including IVR systems, call routing, recording, and AI-powered interactions."
+risk: critical
 source: community
 date_added: "2026-02-27"
 ---
@@ -9,6 +9,10 @@ date_added: "2026-02-27"
 # Azure Communication Call Automation (Java)
 
 Build server-side call automation workflows including IVR systems, call routing, recording, and AI-powered interactions.
+
+## Integration boundaries
+
+Examples are fragments targeting the stated SDK version, not a complete IVR. Verify constructors/types against that version before compiling. Outbound calls/transfers incur charges and require approved recipients; recording requires appropriate notice/consent and protected retention. Authenticate webhook delivery, validate event schema, deduplicate event/operation IDs, and avoid logging DTMF/account data. An accepted asynchronous request is not proof playback/recognition succeeded: handle failure and disconnect events.
 
 ## Installation
 
@@ -199,6 +203,10 @@ public void handleCallback(String requestBody) {
         } else if (event instanceof RecognizeCompleted) {
             RecognizeCompleted recognized = (RecognizeCompleted) event;
             // Handle DTMF or speech recognition result
+            if (!(recognized.getRecognizeResult() instanceof DtmfResult)) {
+                // Handle speech results in a separate branch.
+                continue;
+            }
             DtmfResult dtmfResult = (DtmfResult) recognized.getRecognizeResult();
             String tones = dtmfResult.getTones().stream()
                 .map(DtmfTone::toString)
@@ -257,3 +265,8 @@ CALLBACK_BASE_URL=https://your-app.com/api/callbacks
 
 ## When to Use
 This skill is applicable to execute the workflow or actions described in the overview.
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

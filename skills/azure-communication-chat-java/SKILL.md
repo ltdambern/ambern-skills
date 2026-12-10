@@ -1,7 +1,7 @@
 ---
 name: azure-communication-chat-java
-description: "Build real-time chat applications with Azure Communication Services Chat Java SDK. Use when implementing chat threads, messaging, participants, read receipts, typing notifications, or real-time cha..."
-risk: unknown
+description: "Build real-time chat applications with thread management, messaging, participants, and read receipts."
+risk: critical
 source: community
 date_added: "2026-02-27"
 ---
@@ -9,6 +9,10 @@ date_added: "2026-02-27"
 # Azure Communication Chat (Java)
 
 Build real-time chat applications with thread management, messaging, participants, and read receipts.
+
+## Privacy and write scope
+
+Examples are independent SDK fragments, not a complete tested application. Pin the package version and verify imports/API signatures against it before compiling. Use approved test participants and a least-privilege user token; sending messages, read receipts or typing events, changing history visibility and deleting threads require the corresponding user instruction. Minimize pagination and do not print production message bodies, tokens or participant identifiers into shared logs. Render received HTML only with an appropriate sanitizer; server acceptance does not make it safe UI markup.
 
 ## Installation
 
@@ -313,3 +317,8 @@ AZURE_COMMUNICATION_USER_TOKEN=<user-access-token>
 
 ## When to Use
 This skill is applicable to execute the workflow or actions described in the overview.
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

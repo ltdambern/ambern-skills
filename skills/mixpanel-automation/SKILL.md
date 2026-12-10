@@ -1,7 +1,7 @@
 ---
 name: mixpanel-automation
 description: "Automate Mixpanel tasks via Rube MCP (Composio): events, segmentation, funnels, cohorts, user profiles, JQL queries. Always search tools first for current schemas."
-risk: unknown
+risk: critical
 source: community
 date_added: "2026-02-27"
 ---
@@ -25,6 +25,10 @@ Automate Mixpanel product analytics through Composio's Mixpanel toolkit via Rube
 2. Call `RUBE_MANAGE_CONNECTIONS` with toolkit `mixpanel`
 3. If connection is not ACTIVE, follow the returned auth link to complete Mixpanel authentication
 4. Confirm connection status shows ACTIVE before running any workflows
+
+## Data and mutation scope
+
+Confirm the exact project, data region, reporting timezone, identity/unique-user rules and date boundaries before comparing counts. State caps, freshness and unavailable dimensions; segmented unique counts are not generally additive and funnel correlations do not establish causation. A query request does not authorize profile updates. Preview exact distinct IDs/operations for batch writes, protect PII and reconcile results before retrying additive/append updates. Discovered live schemas override this static reference.
 
 ## Core Workflows
 
@@ -226,3 +230,8 @@ Used in `where` and `on` parameters:
 
 ## When to Use
 This skill is applicable to execute the workflow or actions described in the overview.
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

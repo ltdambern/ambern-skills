@@ -1,7 +1,7 @@
 ---
 name: frontend-mobile-security-xss-scan
-description: "You are a frontend security specialist focusing on Cross-Site Scripting (XSS) vulnerability detection and prevention. Analyze React, Vue, Angular, and vanilla JavaScript code to identify injection poi"
-risk: unknown
+description: "Inspect frontend code for XSS injection points, unsafe DOM manipulation, and missing sanitization."
+risk: critical
 source: community
 date_added: "2026-02-27"
 ---
@@ -31,6 +31,8 @@ $ARGUMENTS
 ## Instructions
 
 ### 1. XSS Vulnerability Detection
+
+The classes below are illustrative pseudocode, not a bundled runnable scanner: helpers/imports and some required finding fields are omitted. `xss-scanner.js` is not included. String matches identify review candidates, not confirmed exploits; trace attacker-controlled data to its sink and context, including transformations. An imported sanitizer elsewhere in the file does not establish that a sink is sanitized. Record inspected scope, false positives and missing flows; assign severity from demonstrated reachability/impact. Test payloads only in authorized local/test contexts, without real-user exfiltration.
 
 Scan codebase for XSS vulnerabilities using static analysis:
 
@@ -102,7 +104,7 @@ class XSSScanner {
     const lines = content.split('\n');
 
     lines.forEach((line, index) => {
-      if (line.includes('dangerously') && !this.hasSanitization(content)) {
+      if (line.includes('dangerouslySetInnerHTML')) {
         findings.push({
           file,
           line: index + 1,
@@ -167,7 +169,7 @@ class ReactXSSScanner {
     ];
 
     unsafePatterns.forEach(pattern => {
-      if (code.includes(pattern) && !code.includes('DOMPurify')) {
+      if (code.includes(pattern)) {
         findings.push({
           severity: 'high',
           type: 'React XSS risk',
@@ -305,7 +307,7 @@ class XSSReportGenerator {
 
 **Event Handlers**
 - Use addEventListener instead of inline handlers
-- Sanitize all event handler input
+- Treat data as data; never turn it into executable handler strings
 - Avoid string-to-code patterns
 
 **Framework-Specific**
@@ -316,6 +318,8 @@ class XSSReportGenerator {
 
 ## Output Format
 
+URL protocol allowlists prevent some script schemes, not open redirects or authorization failures; enforce approved origins where navigation requires it. HTML sanitization must occur at the actual sink and remain intact afterward; keep DOMPurify and any server DOM implementation patched. A clean heuristic scan cannot certify absence of XSS.
+
 1. **Vulnerability Report**: Detailed findings with severity levels
 2. **Risk Analysis**: Impact assessment for each vulnerability
 3. **Fix Recommendations**: Secure code examples
@@ -323,3 +327,8 @@ class XSSReportGenerator {
 5. **Prevention Checklist**: Best practices for XSS prevention
 
 Focus on identifying XSS attack vectors, providing actionable fixes, and establishing secure coding patterns.
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

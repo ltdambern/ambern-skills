@@ -1,7 +1,7 @@
 ---
 name: wiki-vitepress
-description: "Packages generated wiki Markdown into a VitePress static site with dark theme, dark-mode Mermaid diagrams with click-to-zoom, and production build output. Use when the user wants to create a browsa..."
-risk: unknown
+description: "Transform generated wiki Markdown files into a polished VitePress static site with dark theme and interactive Mermaid diagrams. Use when user asks to \"build a site\" or \"package as VitePress\", user runs the /deep-wiki, or user wants a browsable HTML output from generated wiki pages."
+risk: critical
 source: community
 date_added: "2026-02-27"
 ---
@@ -10,8 +10,7 @@ date_added: "2026-02-27"
 
 Transform generated wiki Markdown files into a polished VitePress static site with dark theme and interactive Mermaid diagrams.
 
-## When to Activate
-
+## When to Use
 - User asks to "build a site" or "package as VitePress"
 - User runs the `/deep-wiki:build` command
 - User wants a browsable HTML output from generated wiki pages
@@ -78,7 +77,7 @@ Target Mermaid SVG elements with `!important`:
 ```
 
 ### Layer 3: Inline Style Replacement (`theme/index.ts`)
-Mermaid inline `style` attributes override everything. Use `onMounted` + polling to replace them:
+Normal inline styles can be overridden by appropriate author `!important` rules. Prefer renderer theme configuration and scoped CSS; avoid rewriting every SVG fill/stroke because it destroys semantic colors. If a version-specific DOM workaround is necessary, use a bounded mounted hook and dispose timers/listeners on unmount and route change:
 
 ```typescript
 import { onMounted } from 'vue'
@@ -110,7 +109,7 @@ document.querySelectorAll('.mermaid').forEach(el => {
   el.addEventListener('click', () => {
     const modal = document.createElement('div')
     modal.className = 'mermaid-zoom-modal'
-    modal.innerHTML = el.outerHTML
+    modal.appendChild(el.cloneNode(true))
     modal.addEventListener('click', () => modal.remove())
     document.body.appendChild(modal)
   })
@@ -128,10 +127,12 @@ Modal CSS:
 .mermaid-zoom-modal .mermaid { transform: scale(1.5); }
 ```
 
+The modal sketch is incomplete: production UI needs an accessible button/dialog name, Escape handling, focus trapping/restoration and listener cleanup. Treat Markdown/diagram content as untrusted; preserve strict Mermaid security and do not enable arbitrary HTML/script execution for rendering convenience.
+
 ## Post-Processing Rules
 
 Before VitePress build, scan all `.md` files and fix:
-- Replace `<br/>` with `<br>` (Vue template compiler compatibility)
+- Preserve valid self-closing `<br/>`/`<br>` markup unless an actual compiler error requires a scoped repair; do not rewrite text inside code fences
 - Wrap bare `<T>` generic parameters in backticks outside code fences
 - Ensure every page has YAML frontmatter with `title` and `description`
 
@@ -150,5 +151,10 @@ Output goes to `wiki-site/.vitepress/dist/`.
 - Node text in Mermaid uses inline `style` with highest specificity — CSS alone won't fix it
 - `enhanceApp()` runs during SSR where `document` doesn't exist — use `setup()` only
 
-## When to Use
+### When to Use
 This skill is applicable to execute the workflow or actions described in the overview.
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

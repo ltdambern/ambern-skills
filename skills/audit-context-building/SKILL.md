@@ -1,6 +1,9 @@
 ---
 name: audit-context-building
 description: Enables ultra-granular, line-by-line code analysis to build deep architectural context before vulnerability or bug finding.
+risk: safe
+source: community
+date_added: "2026-03-06"
 ---
 
 # Deep Context Builder Skill (Ultra-Granular Pure Context Mode)
@@ -20,8 +23,7 @@ This skill defines a structured analysis format (see Example: Function Micro-Ana
 
 ---
 
-## 2. When to Use This Skill
-
+## When to Use
 Use when:
 - Deep comprehension is needed before bug or vulnerability discovery.
 - You want bottom-up understanding instead of high-level guessing.
@@ -36,7 +38,11 @@ Do **not** use for:
 
 ---
 
-## 3. How This Skill Behaves
+## Catalog scope and evidence discipline
+
+This tree does not bundle FUNCTION_MICRO_ANALYSIS_EXAMPLE.md, OUTPUT_REQUIREMENTS.md, COMPLETENESS_CHECKLIST.md or a function-analyzer agent definition. Use the inline structure below and report missing upstream material; do not claim those files/agents were read or run. Numeric depth targets are prompts for inquiry, not permission to invent invariants or assumptions. Explicitly mark unknown behavior and uninspected external code; unresolved uncertainty is a valid result and must not be erased to satisfy a completion checklist.
+
+## 2. How This Skill Behaves
 
 When active, Claude will:
 - Default to **ultra-granular analysis** of each block and line.
@@ -63,7 +69,7 @@ Goal: **deep, accurate understanding**, not conclusions.
 
 ---
 
-## 4. Phase 1 — Initial Orientation (Bottom-Up Scan)
+## 3. Phase 1 — Initial Orientation (Bottom-Up Scan)
 
 Before deep analysis, Claude performs a minimal mapping:
 
@@ -77,7 +83,7 @@ This establishes anchors for detailed analysis.
 
 ---
 
-## 5. Phase 2 — Ultra-Granular Function Analysis (Default Mode)
+## 4. Phase 2 — Ultra-Granular Function Analysis (Default Mode)
 
 Every non-trivial function receives full micro analysis.
 
@@ -194,11 +200,11 @@ Before concluding micro-analysis of a function, verify against the COMPLETENESS_
 - **Continuity & Integration**: Cross-references, propagated assumptions, invariant couplings
 - **Anti-Hallucination**: Line number citations, no vague statements, evidence-based claims
 
-Analysis is complete when all checklist items are satisfied and no unresolved "unclear" items remain.
+Report the inspected scope, supported invariants and all unresolved questions. Do not claim complete understanding merely because the output has the requested sections.
 
 ---
 
-## 6. Phase 3 — Global System Understanding
+## 5. Phase 3 — Global System Understanding
 
 After sufficient micro-analysis:
 
@@ -226,7 +232,7 @@ These clusters help guide the vulnerability-hunting phase.
 
 ---
 
-## 7. Stability & Consistency Rules
+## 6. Stability & Consistency Rules
 *(Anti-Hallucination, Anti-Contradiction)*
 
 Claude must:
@@ -254,7 +260,7 @@ Claude must:
 
 ---
 
-## 8. Subagent Usage
+## 7. Subagent Usage
 
 Claude may spawn subagents for:
 - Dense or complex functions.
@@ -274,7 +280,7 @@ Subagents must:
 
 ---
 
-## 9. Relationship to Other Phases
+## 8. Relationship to Other Phases
 
 This skill runs **before**:
 - Vulnerability discovery
@@ -290,7 +296,7 @@ It exists solely to build:
 
 ---
 
-## 10. Non-Goals
+## 9. Non-Goals
 
 While active, Claude should NOT:
 - Identify vulnerabilities
@@ -300,3 +306,8 @@ While active, Claude should NOT:
 - Assign severity or impact
 
 This is **pure context building** only.
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

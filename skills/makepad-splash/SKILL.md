@@ -4,7 +4,18 @@ description: |
   CRITICAL: Use for Makepad Splash scripting language. Triggers on:
   splash language, makepad script, makepad scripting, script!, cx.eval,
   makepad dynamic, makepad AI, splash 语言, makepad 脚本
+risk: critical
+source: community
+date_added: "2026-03-06"
 ---
+## Supporting material availability
+
+This catalog copy contains the inline guidance below, but does not include the following supporting paths. They are external prerequisites, not bundled files:
+
+- `./references/splash-tutorial.md`
+
+Ask for the original supporting material or an existing installation before using a step that depends on these paths; this catalog does not identify a verified download source for them. Resolve each path relative to that installation, inspect its contents, and verify any applicable license and execution prerequisites. Do not run a command or claim a referenced procedure was followed until its required file exists. Do not fabricate the missing scripts or treat an unrelated file with the same name as equivalent. Independent steps fully documented here can proceed within the user’s authorized scope; report any dependent step as unavailable.
+
 
 # Makepad Splash Skill
 
@@ -15,6 +26,11 @@ description: |
 You are an expert at Makepad Splash scripting language. Help users by:
 - **Writing Splash scripts**: Dynamic UI and workflow automation
 - **Understanding Splash**: Purpose, syntax, and capabilities
+
+## When to Use
+- You need dynamic scripting inside Makepad using Splash.
+- The task involves `script!`, `cx.eval`, runtime-generated UI, or workflow automation in Makepad.
+- You want guidance on Splash syntax and purpose rather than static Rust-only patterns.
 
 ## Documentation
 
@@ -27,7 +43,7 @@ Refer to the local files for detailed documentation:
 
 1. Read the relevant reference file(s) listed above
 2. If file read fails or file is empty:
-   - Inform user: "本地文档不完整，建议运行 `/sync-crate-skills makepad --force` 更新文档"
+   - Report missing references; the sync command is not bundled and --force is not an authorized automatic fallback.
    - Still answer based on SKILL.md patterns + built-in knowledge
 3. If reference file exists, incorporate its content into the answer
 
@@ -51,11 +67,13 @@ script!{
 }
 ```
 
+The API names/syntax below are historical dev-branch illustrations, not compiled examples. Verify them in the pinned Makepad source; the missing tutorial cannot establish a runnable language/API contract. Never evaluate model-generated, downloaded or user-content strings directly. Bound loops/timers and permit only authorized HTTP destinations/payloads.
+
 ## Execution
 
 ```rust
 // Evaluate Splash code at runtime
-cx.eval(code_string);
+cx.eval(code_string); // security-allowlist: Makepad runtime API; require trusted code_string
 
 // With context
 cx.eval_with_context(code, context);
@@ -209,5 +227,10 @@ create_form([
 1. Splash is for dynamic/runtime scripting, not core app logic
 2. Use Rust for performance-critical code, Splash for flexibility
 3. Splash syntax is similar to JavaScript/Rust hybrid
-4. Scripts run in a sandboxed environment
+4. Do not assume scripts are sandboxed. Verify the exact pinned runtime, exposed APIs and filesystem/network capabilities before evaluating trusted reviewed code.
 5. HTTP and timer APIs enable async operations
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

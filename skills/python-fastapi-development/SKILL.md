@@ -210,6 +210,11 @@ Use @docker-expert to containerize FastAPI application
 ## Related Workflow Bundles
 
 - `development` - General development
-- `database` - Database operations
+- `database` - Database operations (for SQLAlchemy 2.x models, async sessions, and Alembic migrations, see [SQLAlchemy 2.0 and Alembic](https://github.com/sickn33/agentic-awesome-skills/blob/main/skills/sqlalchemy-alembic/SKILL.md))
 - `security-audit` - Security testing
 - `api-development` - API patterns
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

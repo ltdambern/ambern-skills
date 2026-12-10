@@ -1,9 +1,17 @@
 ---
 name: threejs-lighting
 description: Three.js lighting - light types, shadows, environment lighting. Use when adding lights, configuring shadows, setting up IBL, or optimizing lighting performance.
+risk: critical
+source: community
+date_added: "2026-03-06"
 ---
 
 # Three.js Lighting
+
+## When to Use
+- You need to add or tune lighting in a Three.js scene.
+- The task involves light types, shadows, environment lighting, or lighting performance tradeoffs.
+- You want to improve scene readability, realism, or mood through Three.js lighting setup.
 
 ## Quick Start
 
@@ -96,7 +104,7 @@ dirLight.shadow.camera.top = 10;
 dirLight.shadow.camera.bottom = -10;
 
 // Shadow softness
-dirLight.shadow.radius = 4; // Blur radius (PCFSoftShadowMap only)
+dirLight.shadow.radius = 4; // Filtering behavior depends on renderer/version/shadow type; verify the installed reference
 
 // Shadow bias (fixes shadow acne)
 dirLight.shadow.bias = -0.0001;
@@ -184,7 +192,7 @@ Rectangular area light. Great for soft, realistic lighting.
 import { RectAreaLightHelper } from "three/examples/jsm/helpers/RectAreaLightHelper.js";
 import { RectAreaLightUniformsLib } from "three/examples/jsm/lights/RectAreaLightUniformsLib.js";
 
-// Must initialize uniforms first
+// Must initialize uniforms first (WebGL renderer only)
 RectAreaLightUniformsLib.init();
 
 // RectAreaLight(color, intensity, width, height)
@@ -197,7 +205,8 @@ scene.add(rectLight);
 const helper = new RectAreaLightHelper(rectLight);
 rectLight.add(helper);
 
-// Note: Only works with MeshStandardMaterial and MeshPhysicalMaterial
+// Works with MeshStandardMaterial, MeshPhysicalMaterial
+// r183: Clearcoat on MeshPhysicalMaterial is now properly lit by RectAreaLight
 // Does not cast shadows natively
 ```
 
@@ -251,20 +260,9 @@ dirLight.shadow.normalBias = 0.02; // Bias along normal
 // 4096 - very high quality (expensive)
 ```
 
-### Contact Shadows (Fake, Fast)
+### Contact Shadows
 
-```javascript
-import { ContactShadows } from "three/examples/jsm/objects/ContactShadows.js";
-
-const contactShadows = new ContactShadows({
-  resolution: 512,
-  blur: 2,
-  opacity: 0.5,
-  scale: 10,
-  position: [0, 0, 0],
-});
-scene.add(contactShadows);
-```
+Do not import `three/examples/jsm/objects/ContactShadows.js`: this guide does not identify a verified Three.js addon at that path. In a React Three Fiber project, [Drei's ContactShadows](https://drei.docs.pmnd.rs/staging/contact-shadows) is a separate component/dependency; inspect its version and performance cost before adoption. Plain Three.js projects need a reviewed render-target implementation or a supported alternative.
 
 ## Light Helpers
 
@@ -284,7 +282,7 @@ const spotHelper = new THREE.SpotLightHelper(spotLight);
 scene.add(spotHelper);
 
 // Hemisphere helper
-const hemiHelper = new THREE.HemisphereLightHelper(hemiLight, 5);
+const hemiHelper = new THREE.HemisphereLightHelper(hemi, 5);
 scene.add(hemiHelper);
 
 // RectAreaLight helper
@@ -460,13 +458,12 @@ function animate() {
 3. **Smaller shadow maps**: 512-1024 often sufficient
 4. **Tight shadow frustums**: Only cover needed area
 5. **Disable unused shadows**: Not all lights need shadows
-6. **Use light layers**: Exclude objects from certain lights
+6. **Use camera layers carefully**: Layers control camera visibility, not general per-mesh light linking
 
 ```javascript
-// Light layers
-light.layers.set(1); // Light only affects layer 1
-mesh.layers.enable(1); // Mesh is on layer 1
-otherMesh.layers.disable(1); // Other mesh not affected
+// Camera layers control visibility. Do not assume matching light/mesh layers
+// isolates that light to that mesh; verify supported light-linking mechanisms
+// for the selected renderer/version.
 
 // Selective shadows
 mesh.castShadow = true;
@@ -479,3 +476,8 @@ decorMesh.castShadow = false; // Small objects often don't need to cast
 - `threejs-materials` - Material light response
 - `threejs-textures` - Lightmaps and environment maps
 - `threejs-postprocessing` - Bloom and other light effects
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

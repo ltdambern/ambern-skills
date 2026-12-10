@@ -1,7 +1,7 @@
 ---
 name: calendly-automation
 description: "Automate Calendly scheduling, event management, invitee tracking, availability checks, and organization administration via Rube MCP (Composio). Always search tools first for current schemas."
-risk: unknown
+risk: critical
 source: community
 date_added: "2026-02-27"
 ---
@@ -19,8 +19,7 @@ Automate Calendly operations including event listing, invitee management, schedu
 
 ## Setup
 
-**Get Rube MCP**: Add `https://rube.app/mcp` as an MCP server in your client configuration. No API keys needed — just add the endpoint and it works.
-
+**Get Rube MCP**: Add `https://rube.app/mcp` as an MCP server in your client configuration. Account linking/OAuth and permitted scopes are still required; adding an endpoint alone does not grant Calendly access. Add or change host configuration only with authorization.
 
 1. Verify Rube MCP is available by confirming `RUBE_SEARCH_TOOLS` responds
 2. Call `RUBE_MANAGE_CONNECTIONS` with toolkit `calendly`
@@ -28,6 +27,8 @@ Automate Calendly operations including event listing, invitee management, schedu
 4. Confirm connection status shows ACTIVE before running any workflows
 
 ## Core Workflows
+
+Resolve the actual user/organization and timezone before writes. Listing does not authorize invitations, member removal, scheduling links or cancellation; bind each requested mutation to its target and notification effects. Read current schemas and returned pagination fields; this static tool-name list may drift. Do not retry uncertain writes without checking existing state.
 
 ### 1. List and View Scheduled Events
 
@@ -213,3 +214,14 @@ Most Calendly list endpoints use token-based pagination:
 
 ## When to Use
 This skill is applicable to execute the workflow or actions described in the overview.
+
+## Example
+
+**User request:**
+
+> Automate Calendly scheduling, event management, invitee tracking, availability checks, and organization administration via Rube MCP (Composio).
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

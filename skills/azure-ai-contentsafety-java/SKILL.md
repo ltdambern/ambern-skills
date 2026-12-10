@@ -1,7 +1,7 @@
 ---
 name: azure-ai-contentsafety-java
-description: "Build content moderation applications with Azure AI Content Safety SDK for Java. Use when implementing text/image analysis, blocklist management, or harm detection for hate, violence, sexual conten..."
-risk: unknown
+description: "Build content moderation applications using the Azure AI Content Safety SDK for Java."
+risk: critical
 source: community
 date_added: "2026-02-27"
 ---
@@ -285,3 +285,10 @@ CONTENT_SAFETY_KEY=<your-api-key>
 
 ## When to Use
 This skill is applicable to execute the workflow or actions described in the overview.
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.
+
+Model scores are probabilistic signals, not a guarantee that content is safe. Missing/malformed analyses or service errors are unassessed, not severity zero; choose a documented fail-closed/escalation policy for the application. Authorize transfer of sensitive text/images, minimize retention and bound batch concurrency. Blocklist changes affect live moderation and require the intended resource/list scope.

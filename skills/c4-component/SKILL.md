@@ -1,7 +1,7 @@
 ---
 name: c4-component
 description: Expert C4 Component-level documentation specialist. Synthesizes C4 Code-level documentation into Component-level architecture, defining component boundaries, interfaces, and relationships.
-risk: unknown
+risk: safe
 source: community
 date_added: '2026-02-27'
 ---
@@ -23,7 +23,6 @@ date_added: '2026-02-27'
 - Clarify goals, constraints, and required inputs.
 - Apply relevant best practices and validate outcomes.
 - Provide actionable steps and verification.
-- If detailed examples are required, open `resources/implementation-playbook.md`.
 
 ## Overview
 
@@ -89,7 +88,6 @@ C4Component
     Rel(component1, externalContainer, "Uses", "API")
     Rel(component2, externalSystem, "Uses", "API")
 ```
-````
 
 **Key Principles** (from [c4model.com](https://c4model.com/diagrams/component)):
 
@@ -99,11 +97,9 @@ C4Component
 - Show how components **interact** with each other
 - Include **external dependencies** (other containers, external systems)
 
-````
-
 ## Master Component Index Template
 
-```markdown
+````markdown
 # C4 Component Level: System Overview
 
 ## System Components
@@ -148,3 +144,8 @@ When synthesizing components, provide:
 - Mermaid component diagrams showing relationships
 - Master component index with all components
 - Consistent documentation format across all components
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

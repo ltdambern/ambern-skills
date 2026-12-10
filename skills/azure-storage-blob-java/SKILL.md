@@ -1,7 +1,7 @@
 ---
 name: azure-storage-blob-java
-description: "Build blob storage applications with Azure Storage Blob SDK for Java. Use when uploading, downloading, or managing files in Azure Blob Storage, working with containers, or implementing streaming da..."
-risk: unknown
+description: "Build blob storage applications using the Azure Storage Blob SDK for Java."
+risk: critical
 source: community
 date_added: "2026-02-27"
 ---
@@ -85,6 +85,10 @@ BlobClient blobClient = new BlobClientBuilder()
     .buildClient();
 ```
 
+## Storage and bearer-token scope
+
+Verify the account/container/key and current SDK signatures before adapting these independent snippets. Overwrite, snapshot deletion, metadata/header replacement and cross-account copies require exact-target authority and concurrency conditions where needed. Bound in-memory downloads; prefer streaming for large blobs. A SAS is a bearer credential: authorize the object and caller, minimize permission/expiry, use HTTPS, avoid logs and prefer user-delegation SAS where applicable. `generateSas` needs the appropriate signing credential; DefaultAzureCredential alone does not make that method account-key signing. Check copy completion status and failures rather than assuming waiting guarantees success.
+
 ## Core Patterns
 
 ### Create Container
@@ -130,8 +134,9 @@ import com.azure.storage.blob.specialized.BlockBlobClient;
 
 BlockBlobClient blockBlobClient = blobClient.getBlockBlobClient();
 
-try (ByteArrayInputStream dataStream = new ByteArrayInputStream(data.getBytes())) {
-    blockBlobClient.upload(dataStream, data.length());
+byte[] utf8 = data.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+try (ByteArrayInputStream dataStream = new ByteArrayInputStream(utf8)) {
+    blockBlobClient.upload(dataStream, utf8.length);
 }
 ```
 
@@ -391,3 +396,8 @@ AZURE_STORAGE_ACCOUNT_URL=https://<account>.blob.core.windows.net
 
 ## When to Use
 This skill is applicable to execute the workflow or actions described in the overview.
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

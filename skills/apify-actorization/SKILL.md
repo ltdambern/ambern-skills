@@ -1,18 +1,23 @@
 ---
 name: apify-actorization
-description: "Convert existing projects into Apify Actors - serverless cloud programs. Actorize JavaScript/TypeScript (SDK with Actor.init/exit), Python (async context manager), or any language (CLI wrapper). Us..."
+description: "Actorization converts existing software into reusable serverless applications compatible with the Apify platform. Actors are programs packaged as Docker images that accept well-defined JSON input, perform an action, and optionally produce structured JSON output."
+risk: critical
+source: community
+date_added: "2026-03-01"
 ---
 
 # Apify Actorization
 
 Actorization converts existing software into reusable serverless applications compatible with the Apify platform. Actors are programs packaged as Docker images that accept well-defined JSON input, perform an action, and optionally produce structured JSON output.
 
+Before initialization/install/deploy, inspect existing files and preserve their state. Confirm target account/Actor, source license, uploaded files/secrets, network targets and spending/charging limits. Authorizing local conversion does not authorize cloud upload, Store publication or monetization. Pin reviewed SDK/CLI/base images and verify schemas against that version.
+
 ## Quick Start
 
 1. Run `apify init` in project root
 2. Wrap code with SDK lifecycle (see language-specific section below)
 3. Configure `.actor/input_schema.json`
-4. Test with `apify run --input '{"key": "value"}'`
+4. Test with `apify run --input-file ./test-input.json`
 5. Deploy with `apify push`
 
 ## When to Use This Skill
@@ -33,11 +38,10 @@ apify --help
 If not installed:
 
 ```bash
-curl -fsSL https://apify.com/install-cli.sh | bash
+brew install apify-cli
 
-# Or (Mac): brew install apify-cli
-# Or (Windows): irm https://apify.com/install-cli.ps1 | iex
 # Or: npm install -g apify-cli
+# Or install from an official release package that your OS package manager verifies
 ```
 
 Verify CLI is logged in:
@@ -46,10 +50,10 @@ Verify CLI is logged in:
 apify info  # Should return your username
 ```
 
-If not logged in, check if `APIFY_TOKEN` environment variable is defined. If not, ask the user to generate one at https://console.apify.com/settings/integrations, then:
+If not logged in, check if `APIFY_TOKEN` environment variable is defined. If not, ask the user to generate one at https://console.apify.com/settings/integrations, add it to their shell or secret manager without putting the literal token in command history, then run:
 
 ```bash
-apify login -t $APIFY_TOKEN
+apify login
 ```
 
 ## Actorization Checklist
@@ -116,19 +120,16 @@ Validate schemas against `@apify/json_schemas` npm package.
 
 ## Step 7: Test Locally
 
-Run the actor with inline input (for JS/TS and Python actors):
-
-```bash
-apify run --input '{"startUrl": "https://example.com", "maxItems": 10}'
-```
-
-Or use an input file:
+Run the actor with an input file (for JS/TS and Python actors):
 
 ```bash
 apify run --input-file ./test-input.json
 ```
 
-**Important:** Always use `apify run`, not `npm start` or `python main.py`. The CLI sets up the proper environment and storage.
+Write the test input as JSON in `test-input.json`. Do not paste JSON into the
+shell with `--input`: values containing quotes can change the command.
+
+Use the documented local CLI flow for the selected language; inspect storage purge defaults and preserve unrelated local data. Direct SDK/test execution may also be appropriate. Local execution can still make network requests or use cloud storage when configured; use synthetic fixtures and a test account.
 
 ## Step 8: Deploy
 
@@ -148,7 +149,7 @@ After deploying, you can monetize your actor in the Apify Store. The recommended
 
 Configure PPE in the Apify Console under Actor > Monetization. Charge for events in your code with `await Actor.charge('result')`.
 
-Other options: **Rental** (monthly subscription) or **Free** (open source).
+Other options: other currently supported Store models or free execution. A free Actor is not automatically open-source; license and source availability are separate.
 
 ## Pre-Deployment Checklist
 
@@ -182,3 +183,8 @@ Otherwise, the MCP Server url: `https://mcp.apify.com/?tools=docs`.
 - [Apify SDK for Python](https://docs.apify.com/sdk/python) - Full SDK reference
 - [Apify CLI Reference](https://docs.apify.com/cli) - CLI commands
 - [Actor Specification](https://raw.githubusercontent.com/apify/actor-whitepaper/refs/heads/master/README.md) - Complete specification
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

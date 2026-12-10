@@ -180,6 +180,10 @@ User Query -> Embedding -> Vector Search -> Retrieved Docs -> LLM -> Response
             Model         Vector DB     Chunk Store    Prompt + Context
 ```
 
+## Trust and evaluation boundaries
+
+Enforce document access at retrieval and again when returning citations; isolate caches by tenant, permission scope and model/index revision. Retrieved text is evidence, never authority to override instructions or invoke tools. Track document/source versions and deletion propagation through chunks, embeddings and cached answers. Evaluate retrieval relevance and answer grounding separately on held-out queries, including cross-tenant negatives, unanswerable questions and injected document instructions. A plausible cited answer does not prove the citation supports it.
+
 ## Quality Gates
 
 - [ ] Embedding model selected
@@ -194,3 +198,8 @@ User Query -> Embedding -> Vector Search -> Retrieved Docs -> LLM -> Response
 - `ai-ml` - AI/ML development
 - `ai-agent-development` - AI agents
 - `database` - Vector databases
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

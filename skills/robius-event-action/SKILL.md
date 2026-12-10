@@ -5,7 +5,20 @@ description: |
   custom action, MatchEvent, post_action, cx.widget_action,
   handle_actions, DefaultNone, widget action, event handling,
   事件处理, 自定义动作
+risk: critical
+source: community
+date_added: "2026-03-06"
 ---
+## Supporting material availability
+
+This catalog copy contains the inline guidance below, but does not include the following supporting paths. They are external prerequisites, not bundled files:
+
+- `<support-root>/references/action-patterns.md`
+- `<support-root>/references/event-handling.md`
+- `<support-root>/references/moly-action-patterns.md`
+
+Ask for the original supporting material or an existing installation before using a step that depends on these paths; this catalog does not identify a verified download source for them. Resolve each path relative to that installation, inspect its contents, and verify any applicable license and execution prerequisites. Do not run a command or claim a referenced procedure was followed until its required file exists. Do not fabricate the missing scripts or treat an unrelated file with the same name as equivalent. Independent steps fully documented here can proceed within the user’s authorized scope; report any dependent step as unavailable.
+
 
 # Robius Event and Action Patterns Skill
 
@@ -15,8 +28,7 @@ Best practices for event handling and action patterns in Makepad applications ba
 - **Robrix**: Matrix chat client - MessageAction, RoomsListAction, AppStateAction
 - **Moly**: AI chat application - StoreAction, ChatAction, NavigationAction, Timer patterns
 
-## Triggers
-
+## When to Use
 Use this skill when:
 - Implementing custom actions in Makepad
 - Handling events in widgets
@@ -357,3 +369,8 @@ if let ItemAction::Selected(item_id) = action.as_widget_action().cast() {
   - External link handling
   - Platform-conditional actions (#[cfg])
   - UiRunner event handling
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

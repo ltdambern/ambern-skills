@@ -4,11 +4,19 @@ description: Interactive visualization library. Use when you need hover info, zo
 license: MIT license
 metadata:
     skill-author: K-Dense Inc.
+risk: critical
+source: community
+date_added: "2026-03-06"
 ---
 
 # Plotly
 
 Python graphing library for creating interactive, publication-quality visualizations with 40+ chart types.
+
+## When to Use
+- You need interactive charts with hover, zoom, pan, or web embedding.
+- You are building dashboards, exploratory analysis notebooks, or presentations that benefit from rich interaction.
+- You want to choose between Plotly Express and Graph Objects for the same visualization task.
 
 ## Quick Start
 
@@ -128,7 +136,8 @@ fig.update_traces(
 fig.update_xaxes(rangeslider_visible=True)
 
 # Animations
-fig = px.scatter(df, x='x', y='y', animation_frame='year')
+animation_df = pd.DataFrame({'x': [1, 2], 'y': [10, 11], 'year': [2025, 2026]})
+fig = px.scatter(animation_df, x='x', y='y', animation_frame='year')
 ```
 
 For complete interactivity guide, see reference/export-interactivity.md.
@@ -246,7 +255,7 @@ app.layout = html.Div([
     dcc.Graph(figure=fig)
 ])
 
-app.run_server(debug=True)
+app.run(debug=True)  # local development only; disable debug for deployment
 ```
 
 ## Reference Files
@@ -263,3 +272,9 @@ app.run_server(debug=True)
 - API reference: https://plotly.com/python-api-reference/
 - Community forum: https://community.plotly.com/
 
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.
+
+The `reference/*.md` guides listed above are upstream references and are not bundled here. Use the official documentation for those dependent details. Exported HTML contains the plotted data (including hover fields); inspect it before sharing. CDN export needs network access, and current Kaleido versions may require an available Chrome installation. [Dash 3 migration](https://dash.plotly.com/dash-3-0-migration).

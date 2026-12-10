@@ -1,10 +1,16 @@
 ---
 name: networkx
-description: Comprehensive toolkit for creating, analyzing, and visualizing complex networks and graphs in Python. Use when working with network/graph data structures, analyzing relationships between entities, computing graph algorithms (shortest paths, centrality, clustering), detecting...
---- 3-clause BSD license
+description: "NetworkX is a Python package for creating, manipulating, and analyzing complex networks and graphs."
+license: 3-clause BSD license
 metadata:
     skill-author: K-Dense Inc.
+risk: critical
+source: "https://github.com/networkx/networkx"
+date_added: "2026-03-06"
 ---
+## Bundled upstream support
+
+Supporting files are included at skill-relative paths. See [UPSTREAM-NOTICE.md](UPSTREAM-NOTICE.md) for their pinned sources, licenses, hashes, and import changes.
 
 # NetworkX
 
@@ -23,6 +29,10 @@ Invoke this skill when tasks involve:
 - **Graph I/O**: Reading from or writing to various formats (edge lists, GraphML, JSON, CSV, adjacency matrices)
 - **Visualization**: Drawing and customizing network visualizations with matplotlib or interactive libraries
 - **Network comparison**: Checking isomorphism, computing graph metrics, analyzing structural properties
+
+## Data and compatibility limits
+
+Examples are independent fragments: initialize the required graph type/nodes/imports, check connectivity/empty inputs and pin NetworkX plus optional dependencies. Never unpickle untrusted or externally supplied files: pickle can execute arbitrary code. GraphML/GEXF XML and compressed files need trusted inputs and size limits. Export only to new authorized paths; SQL examples must not replace existing tables. Graph attributes and interactive HTML can expose private labels/data; escape untrusted labels and review external assets before sharing. Bound expensive cycle/clique/isomorphism enumeration and dense matrices. Same seed requires matching versions and parameters for reproducibility. Legacy root license metadata says BSD while bundled K-Dense support is MIT; these scopes remain explicit pending provenance reconciliation.
 
 ## Core Capabilities
 
@@ -61,8 +71,8 @@ NetworkX provides extensive algorithms for network analysis:
 **Shortest Paths**:
 ```python
 # Find shortest path
-path = nx.shortest_path(G, source=1, target=5)
-length = nx.shortest_path_length(G, source=1, target=5, weight='weight')
+path = nx.shortest_path(G, source=1, target=4)
+length = nx.shortest_path_length(G, source=1, target=4, weight='weight')
 ```
 
 **Centrality Measures**:
@@ -131,7 +141,7 @@ G = nx.watts_strogatz_graph(n=100, k=6, p=0.1, seed=42)
 G = nx.grid_2d_graph(m=5, n=7)
 
 # Random tree
-G = nx.random_tree(n=100, seed=42)
+G = nx.random_labeled_tree(n=100, seed=42)
 ```
 
 **Reference**: See `references/generators.md` for comprehensive coverage of all graph generators including classic, random, lattice, bipartite, and specialized network models with detailed parameters and use cases.
@@ -433,3 +443,7 @@ Extensive documentation on visualization techniques including layout algorithms,
 - **Gallery**: https://networkx.org/documentation/latest/auto_examples/index.html
 - **GitHub**: https://github.com/networkx/networkx
 
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

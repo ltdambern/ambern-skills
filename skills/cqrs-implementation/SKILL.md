@@ -1,7 +1,7 @@
 ---
 name: cqrs-implementation
 description: "Implement Command Query Responsibility Segregation for scalable architectures. Use when separating read and write models, optimizing query performance, or building event-sourced systems."
-risk: unknown
+risk: critical
 source: community
 date_added: "2026-02-27"
 ---
@@ -36,3 +36,8 @@ Comprehensive guide to implementing CQRS (Command Query Responsibility Segregati
 ## Resources
 
 - `resources/implementation-playbook.md` for detailed CQRS patterns and templates.
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

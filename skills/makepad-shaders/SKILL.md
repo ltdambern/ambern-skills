@@ -5,7 +5,19 @@ description: |
   makepad shader, makepad draw_bg, Sdf2d, makepad pixel,
   makepad glsl, makepad sdf, draw_quad, makepad gpu,
   makepad 着色器, makepad shader 语法, makepad 绘制
+risk: critical
+source: community
+date_added: "2026-03-06"
 ---
+## Supporting material availability
+
+This catalog copy contains the inline guidance below, but does not include the following supporting paths. They are external prerequisites, not bundled files:
+
+- `./references/shader-basics.md`
+- `./references/sdf2d-reference.md`
+
+Ask for the original supporting material or an existing installation before using a step that depends on these paths; this catalog does not identify a verified download source for them. Resolve each path relative to that installation, inspect its contents, and verify any applicable license and execution prerequisites. Do not run a command or claim a referenced procedure was followed until its required file exists. Do not fabricate the missing scripts or treat an unrelated file with the same name as equivalent. Independent steps fully documented here can proceed within the user’s authorized scope; report any dependent step as unavailable.
+
 
 # Makepad Shaders Skill
 
@@ -17,6 +29,11 @@ You are an expert at Makepad shaders. Help users by:
 - **Writing code**: Generate shader code following the patterns below
 - **Answering questions**: Explain shader language, Sdf2d, built-in functions
 
+## When to Use
+- You need to write or debug Makepad shader code, custom drawing, or SDF-based visuals.
+- The task involves `draw_bg`, `Sdf2d`, gradients, effects, or GPU-rendered widget appearance.
+- You want Makepad shader patterns and APIs rather than generic GLSL advice.
+
 ## Documentation
 
 Refer to the local files for detailed documentation:
@@ -25,7 +42,7 @@ Refer to the local files for detailed documentation:
 
 ## Advanced Patterns
 
-For production-ready shader patterns, see the `_base/` directory:
+The upstream `_base/` and community pattern collections are not bundled. The table below is an upstream navigation list, not evidence these examples exist locally:
 
 | Pattern | Description |
 |---------|-------------|
@@ -50,7 +67,7 @@ Community contributions: `./community/`
 1. Read the relevant reference file(s) listed above
 2. If file read fails or file is empty:
    - Inform user: "本地文档不完整，建议运行 `/sync-crate-skills makepad --force` 更新文档"
-   - Still answer based on SKILL.md patterns + built-in knowledge
+   - Use the inline patterns only as version-dependent sketches and label uncertain API details; do not claim unavailable documentation was checked
 3. If reference file exists, incorporate its content into the answer
 
 ## Key Patterns
@@ -188,3 +205,8 @@ Community contributions: `./community/`
 3. Shaders are live-reloaded - edit and see changes instantly
 4. Sdf2d is the primary tool for 2D shape rendering
 5. GLSL ES 1.0 built-in functions are available
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

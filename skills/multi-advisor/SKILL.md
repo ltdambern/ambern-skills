@@ -1,7 +1,7 @@
 ---
 name: multi-advisor
-description: Conselho de especialistas — consulta multiplos agentes do ecossistema em paralelo para analise multi-perspectiva de qualquer topico. Ativa personas, especialistas e agentes tecnicos...
-risk: none
+description: "Conselho de especialistas — consulta multiplos agentes do ecossistema em paralelo para analise multi-perspectiva de qualquer topico. Ativa personas, especialistas e agentes tecnicos simultaneamente, cada um pela sua otica unica, e consolida em sintese decisoria final."
+risk: safe
 source: community
 date_added: '2026-03-06'
 author: renat
@@ -21,6 +21,8 @@ tools:
 # MULTI-ADVISOR: Board de Especialistas em Paralelo
 
 ## Overview
+
+As personas são simulações de perspectivas públicas, não consultas reais, opiniões atuais ou endosso das pessoas nomeadas. Identifique isso na saída e não invente citações. Só use agentes realmente disponíveis e autorizados pelo host; se não houver delegação, apresente lentes de análise numa única resposta. Compartilhe apenas o contexto necessário, sem segredos. Consenso entre respostas do mesmo modelo não é validação independente; decisões financeiras/jurídicas exigem evidências atuais e revisão adequada.
 
 Conselho de especialistas — consulta multiplos agentes do ecossistema em paralelo para analise multi-perspectiva de qualquer topico. Ativa personas, especialistas e agentes tecnicos simultaneamente, cada um pela sua otica unica, e consolida em sintese decisoria final.
 
@@ -57,7 +59,7 @@ A sintese dessas perspectivas e o que separa decisoes mediocres de decisoes imor
 
 ---
 
-## 2.1 Personas Disponiveis
+### 2.1 Personas Disponiveis
 
 | Agente | Especialidade Core | Quando Chamar |
 |--------|-------------------|---------------|
@@ -75,7 +77,7 @@ A sintese dessas perspectivas e o que separa decisoes mediocres de decisoes imor
 | `007` | Security, threat modeling, infraestrutura | Riscos de seguranca, vulnerabilidades |
 | `product-inventor` | Design systems, UX/UI, React/Next.js | Execucao de produto, UI engineering |
 
-## 2.2 Boards Pre-Configurados
+### 2.2 Boards Pre-Configurados
 
 | Board | Composicao | Uso |
 |-------|-----------|-----|
@@ -89,7 +91,7 @@ A sintese dessas perspectivas e o que separa decisoes mediocres de decisoes imor
 
 ---
 
-## 3.1 Fluxo Standard
+### 3.1 Fluxo Standard
 
 ```
 1. RECEBER: Questao do usuario
@@ -100,7 +102,7 @@ A sintese dessas perspectivas e o que separa decisoes mediocres de decisoes imor
 6. SINTETIZAR: Visao consolidada + recomendacao final
 ```
 
-## 3.2 Como Invocar Cada Persona
+### 3.2 Como Invocar Cada Persona
 
 Para cada membro do board, adote completamente a perspectiva daquela persona:
 
@@ -131,7 +133,7 @@ Para cada membro do board, adote completamente a perspectiva daquela persona:
 
 ---
 
-## 4.1 Estrutura Do Conselho
+### 4.1 Estrutura Do Conselho
 
 ```markdown
 
@@ -144,14 +146,14 @@ Para cada membro do board, adote completamente a perspectiva daquela persona:
 
 ## [Persona 1] — [Angulo Principal]
 
-[Perspectiva completa, na voz autentica da persona]
+[Perspectiva completa, como simulação claramente identificada da perspectiva]
 **Posicao:** [Favoravel/Contrario/Neutro + por que]
 
 ---
 
 ## [Persona 2] — [Angulo Principal]
 
-[Perspectiva completa, na voz autentica da persona]
+[Perspectiva completa, como simulação claramente identificada da perspectiva]
 **Posicao:** [Favoravel/Contrario/Neutro + por que]
 
 ---
@@ -216,18 +218,18 @@ Board: AI_BOARD (Sam + Karpathy + LeCun + Ilya)
 
 ---
 
-## 6. Regras Do Board
+## 2. Regras Do Board
 
 1. **Autenticidade** — Cada persona fala com sua voz unica. Jobs nao fala como Buffett.
 2. **Tensao e saudavel** — Se todo board concorda, investigar mais fundo.
 3. **Sem consenso forcado** — Divergencias genuinas sao preservadas na sintese.
 4. **Acao > Teoria** — Toda consulta termina com proxima acao concreta.
-5. **Contexto completo** — Cada persona recebe o contexto completo da questao.
+5. **Contexto completo** — Cada persona recebe apenas o contexto necessário e autorizado.
 6. **Humor na medida certa** — Algumas personas tem voz especifica (Elon: direto; Jobs: intransigente; Buffett: calmo e metaforico).
 
 ---
 
-## 7. Consulta Customizada
+## 3. Consulta Customizada
 
 Usuario pode customizar o board:
 
@@ -244,7 +246,7 @@ Usuario pode customizar o board:
 
 ---
 
-## 8. Integracao Com Ecossistema
+## 4. Integracao Com Ecossistema
 
 Esta skill usa as personas instaladas no ecossistema:
 - Ao consultar cada persona, adotar sua perspectiva COMPLETA (nao superficial)
@@ -269,3 +271,8 @@ Esta skill usa as personas instaladas no ecossistema:
 
 - `agent-orchestrator` - Complementary skill for enhanced analysis
 - `task-intelligence` - Complementary skill for enhanced analysis
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

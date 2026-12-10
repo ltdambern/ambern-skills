@@ -1,7 +1,7 @@
 ---
 name: azure-identity-ts
-description: "Authenticate to Azure services using Azure Identity SDK for JavaScript (@azure/identity). Use when configuring authentication with DefaultAzureCredential, managed identity, service principals, or i..."
-risk: unknown
+description: "Authenticate to Azure services with various credential types."
+risk: critical
 source: community
 date_added: "2026-02-27"
 ---
@@ -58,7 +58,7 @@ const blobClient = new BlobServiceClient(
 );
 ```
 
-**Credential Chain Order:**
+**Historical credential-chain sketch (verify installed SDK version/plugins):**
 1. EnvironmentCredential
 2. WorkloadIdentityCredential
 3. ManagedIdentityCredential
@@ -284,6 +284,8 @@ class CustomCredential implements TokenCredential {
 
 ## Debugging
 
+Use verbose identity logging only in an approved private diagnostic context, redact tenant/account/token-sensitive output and restore the normal log level afterward. Verify the selected identity and tenant; a successful credential chain does not establish that the intended principal was used.
+
 ```typescript
 import { setLogLevel, AzureLogger } from "@azure/logger";
 
@@ -306,3 +308,8 @@ AzureLogger.log = (...args) => {
 
 ## When to Use
 This skill is applicable to execute the workflow or actions described in the overview.
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.

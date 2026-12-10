@@ -1,11 +1,19 @@
 ---
 name: brand-guidelines
 description: Write copy following Sentry brand guidelines. Use when writing UI text, error messages, empty states, onboarding flows, 404 pages, documentation, marketing copy, or any user-facing content. Covers both Plain Speech (default) and Sentry Voice tones.
+risk: none
+source: community
+date_added: "2026-01-14"
 ---
 
 # Brand Guidelines
 
 Write user-facing copy following Sentry's brand guidelines.
+
+## When to Use
+- You need to write or rewrite user-facing copy in Sentry's voice.
+- The task involves UI text, onboarding, empty states, docs, marketing copy, or other branded content.
+- You need guidance on when to use Plain Speech versus Sentry Voice.
 
 ## Tone Selection
 
@@ -108,8 +116,8 @@ Sentry Voice adds personality in appropriate moments. It's empathetic, self-awar
 | Type | Use | Example |
 |------|-----|---------|
 | Hyphen (-) | Compound words, ranges | "real-time", "1-10" |
-| En-dash (--) | Ranges, relationships | "2023--2024", "parent--child" |
-| Em-dash (---) | Interruption, emphasis | "Errors---even small ones---matter" |
+| En dash (–) | Ranges, relationships | "2023–2024", "parent–child" |
+| Em dash (—) | Interruption, emphasis | "Errors—even small ones—matter" |
 
 In most UI contexts, use hyphens. Reserve en-dashes for date ranges and em-dashes for longer prose.
 
@@ -158,7 +166,7 @@ Avoid these common mistakes:
 - **Robot speak:** "Item has been successfully deleted" -> "Deleted"
 - **Passive voice:** "Changes were saved" -> "Changes saved"
 - **Unnecessary words:** "In order to" -> "To"
-- **Hedging:** "This might cause..." -> "This will cause..."
+- **Empty hedging:** Remove filler only when evidence supports certainty. Preserve "might" when the consequence is uncertain; never change a possibility into a guarantee.
 - **Double negatives:** "Not unlike..." -> "Similar to..."
 - **Marketing speak in UI:** "Supercharge your workflow" -> "Speed up your workflow"
 
@@ -166,3 +174,8 @@ Avoid these common mistakes:
 
 - [Sentry Voice Guidelines](https://develop.sentry.dev/frontend/sentry-voice/)
 - [Sentry Frontend Handbook](https://develop.sentry.dev/frontend/)
+
+## Limitations
+- Use this skill only when the task clearly matches the scope described above.
+- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.
+- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.
