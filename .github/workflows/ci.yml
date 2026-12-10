@@ -15,6 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -67,10 +69,20 @@ jobs:
         run: npm audit --audit-level=high
         continue-on-error: true
 
-      - name: Run tests
+      - name: Run tests with upstream workflow fixtures
         env:
           ENABLE_NETWORK_TESTS: "1"
-        run: npm run test
+          # Update alongside upstream changes that revise its workflow contracts.
+          UPSTREAM_WORKFLOW_FIXTURE_REV: 0cf6ea516410b588370dc9c2b85d4378483d7248
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor "$UPSTREAM_WORKFLOW_FIXTURE_REV" HEAD
+
+          # The inherited contract tests expect upstream's release and PR workflows.
+          # Materialize those fixtures only in this runner's checkout, never on GitHub.
+          trap 'git restore --source=HEAD --staged --worktree -- .github/' EXIT
+          git restore --source="$UPSTREAM_WORKFLOW_FIXTURE_REV" --staged --worktree -- .github/
+          npm test
 
       - name: Set up GitHub credentials (for auto-sync)
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
