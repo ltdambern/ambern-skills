@@ -5155,6 +5155,38 @@
     }
   },
   {
+    "id": "antislop-prose-supreme",
+    "path": "skills/antislop-prose-supreme",
+    "category": "writing",
+    "name": "antislop-prose-supreme",
+    "description": "Polish Italian or English non-fiction prose without losing meaning: audit AI-slop patterns, build a falsifiable voice profile, run layered edits, and verify changes with a bundled bilingual audit script.",
+    "risk": "none",
+    "source": "self",
+    "date_added": "2026-12-09",
+    "plugin": {
+      "targets": {
+        "codex": "supported",
+        "claude": "supported"
+      },
+      "setup": {
+        "type": "none",
+        "summary": "",
+        "docs": null
+      },
+      "reasons": []
+    },
+    "source_type": "self",
+    "license": "MIT",
+    "license_source": "https://opensource.org/licenses/MIT",
+    "tags": [
+      "writing",
+      "editing",
+      "anti-slop",
+      "prose",
+      "voice-calibration"
+    ]
+  },
+  {
     "id": "anywrite",
     "path": "skills/anywrite",
     "category": "productivity",
@@ -20416,6 +20448,38 @@
     "source_repo": "jonathimer/devmarketing-skills",
     "license": "MIT",
     "license_source": "https://github.com/jonathimer/devmarketing-skills/blob/main/LICENSE"
+  },
+  {
+    "id": "compilative-thesis-supreme",
+    "path": "skills/compilative-thesis-supreme",
+    "category": "research",
+    "name": "compilative-thesis-supreme",
+    "description": "Plan, research, synthesize, draft, or review a compilative thesis, literature review, qualitative study, or theoretical thesis: source matrices, thematic synthesis, evidence-backed chapters, voice calibration, and defense preparation.",
+    "risk": "critical",
+    "source": "self",
+    "date_added": "2026-12-09",
+    "plugin": {
+      "targets": {
+        "codex": "supported",
+        "claude": "supported"
+      },
+      "setup": {
+        "type": "none",
+        "summary": "",
+        "docs": null
+      },
+      "reasons": []
+    },
+    "source_type": "self",
+    "license": "MIT",
+    "license_source": "https://opensource.org/licenses/MIT",
+    "tags": [
+      "thesis",
+      "research",
+      "literature-review",
+      "qualitative-analysis",
+      "academic-writing"
+    ]
   },
   {
     "id": "compile-knowledge",
@@ -50534,6 +50598,35 @@
       "api",
       "debugging",
       "kilobat"
+    ]
+  },
+  {
+    "id": "mac-maintenance",
+    "path": "skills/mac-maintenance",
+    "category": "devops",
+    "name": "mac-maintenance",
+    "description": "Find files and verified duplicates on macOS, diagnose disk growth, audit stale Git worktrees and temporary files, inspect startup and app leftovers, and restore approved Trash moves.",
+    "risk": "critical",
+    "source": "self",
+    "date_added": "2026-12-09",
+    "plugin": {
+      "targets": {
+        "codex": "supported",
+        "claude": "supported"
+      },
+      "setup": {
+        "type": "none",
+        "summary": "",
+        "docs": null
+      },
+      "reasons": []
+    },
+    "source_type": "self",
+    "tags": [
+      "macos",
+      "storage",
+      "diagnostics",
+      "maintenance"
     ]
   },
   {

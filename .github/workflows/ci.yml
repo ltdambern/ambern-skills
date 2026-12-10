@@ -56,9 +56,8 @@ jobs:
         run: |
           npm run index
 
-      - name: 📝 Update README
-        run: |
-          npm run readme
+      - name: Refresh registry metadata
+        run: npm run sync:metadata
 
       - name: Build catalog artifacts before testing
         run: |
@@ -97,7 +96,12 @@ jobs:
           # If no changes, exit successfully
           git diff --quiet && exit 0
 
-          git add -u -- README.md skills_index.json data/skills_index.json data/catalog.json data/bundles.json data/aliases.json data/aas-v1 apps/web-app/public/sitemap.xml CATALOG.md
+          git add -u -- README.md CATALOG.md package.json skills_index.json \
+            data/skills_index.json data/catalog.json data/bundles.json data/aliases.json data/aas-v1 \
+            apps/web-app/index.html apps/web-app/public/llms.txt apps/web-app/public/sitemap.xml apps/web-app/public/skills.json.backup \
+            docs/integrations/jetski-cortex.md docs/integrations/jetski-gemini-loader/README.md \
+            docs/maintainers/repo-growth-seo.md docs/users/bundles.md docs/users/gemini-cli-skills.md \
+            docs/users/kiro-integration.md docs/users/usage.md docs/users/visual-guide.md
 
           # If nothing to commit, exit successfully
           git diff --cached --quiet && exit 0
